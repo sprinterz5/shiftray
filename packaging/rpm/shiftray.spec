@@ -1,5 +1,5 @@
 Name:           shiftray
-Version:        0.15.1
+Version:        0.15.2
 Release:        1%{?dist}
 Summary:        asusctl and Cardwire in one small app: modes, GPU, fans and battery for ASUS laptops
 
@@ -64,6 +64,9 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/*.metainfo.xml
 %{_udevrulesdir}/70-%{name}.rules
 
 %changelog
+* Thu Dec 24 2026 sprinterz5 <63397324+sprinterz5@users.noreply.github.com> - 0.15.2-1
+- The main window is no longer squeezed when the app starts in the tray
+
 * Thu Dec 24 2026 sprinterz5 <63397324+sprinterz5@users.noreply.github.com> - 0.15.1-1
 - Screen colors: the list is in the main window with Situations on too
 

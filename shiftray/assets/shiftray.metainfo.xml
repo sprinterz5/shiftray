@@ -76,6 +76,9 @@
   </provides>
 
   <releases>
+    <release version="0.15.2" date="2026-12-24">
+      <description><p>The main window is no longer too low, with squeezed buttons, when the app starts in the tray.</p></description>
+    </release>
     <release version="0.15.1" date="2026-12-24">
       <description><p>The list of screen colors is in the main window with Situations turned on too.</p></description>
     </release>

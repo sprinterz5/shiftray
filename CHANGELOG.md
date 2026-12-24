@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.15.2
 - The window started in the tray opened too low and squeezed its buttons; its height now always follows
   what it shows.
 
