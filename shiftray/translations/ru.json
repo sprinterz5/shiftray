@@ -545,5 +545,22 @@
  "Scenery": "Пейзаж",
  "Cinema": "Кино",
  "Eyecare": "Защита зрения",
- "The laptop's own screen only. Accurate uses ASUS's calibration for this panel, downloaded from ASUS when first chosen. The other modes use the same color curves as ASUS GameVisual. Default brings back what KDE had.": "Только для экрана самого ноутбука. «Точные» используют калибровку ASUS для этой матрицы, она скачивается с сервера ASUS при первом выборе. Остальные режимы используют те же цветовые кривые, что и ASUS GameVisual. «Обычные» возвращают то, что было в KDE."
+ "The laptop's own screen only. Accurate uses ASUS's calibration for this panel, downloaded from ASUS when first chosen. Vivid+ is this app's own, with more color. The other modes use the same color curves as ASUS GameVisual. Default brings back what KDE had.": "Только для экрана самого ноутбука. «Точные» используют калибровку ASUS для этой матрицы, она скачивается с сервера ASUS при первом выборе. Насыщенные+ это режим самого приложения, с более сочными цветами. Остальные режимы используют те же цветовые кривые, что и ASUS GameVisual. «Обычные» возвращают то, что было в KDE.",
+ "Brightness": "Яркость",
+ "Contrast": "Контраст",
+ "Saturation": "Насыщенность",
+ "Warmth": "Теплота",
+ "Red": "Красный",
+ "Green": "Зелёный",
+ "Blue": "Синий",
+ "Edit this color profile": "Изменить этот цветовой профиль",
+ "New color profile…": "Новый профиль…",
+ "Color profile": "Цветовой профиль",
+ "Name": "Название",
+ "Delete": "Удалить",
+ "Cancel": "Отмена",
+ "Save": "Сохранить",
+ "My colors": "Мои цвета",
+ "The screen shows the changes at once. They stay only after Save.": "Изменения сразу видны на экране, но останутся только после сохранения.",
+ "Delete the color profile \"{name}\"?": "Удалить цветовой профиль «{name}»?"
 }

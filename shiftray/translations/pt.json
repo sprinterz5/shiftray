@@ -545,5 +545,22 @@
  "Scenery": "Paisagem",
  "Cinema": "Cinema",
  "Eyecare": "Conforto visual",
- "The laptop's own screen only. Accurate uses ASUS's calibration for this panel, downloaded from ASUS when first chosen. The other modes use the same color curves as ASUS GameVisual. Default brings back what KDE had.": "Somente para a tela do próprio notebook. Preciso usa a calibração da ASUS para este painel, baixada da ASUS na primeira escolha. Os outros modos usam as mesmas curvas de cor do ASUS GameVisual. Padrão traz de volta o que o KDE tinha."
+ "The laptop's own screen only. Accurate uses ASUS's calibration for this panel, downloaded from ASUS when first chosen. Vivid+ is this app's own, with more color. The other modes use the same color curves as ASUS GameVisual. Default brings back what KDE had.": "Somente para a tela do próprio notebook. Preciso usa a calibração da ASUS para este painel, baixada da ASUS na primeira escolha. Vívido+ é um modo próprio deste aplicativo, com mais cor. Os outros modos usam as mesmas curvas de cor do ASUS GameVisual. Padrão traz de volta o que o KDE tinha.",
+ "Brightness": "Brilho",
+ "Contrast": "Contraste",
+ "Saturation": "Saturação",
+ "Warmth": "Calor",
+ "Red": "Vermelho",
+ "Green": "Verde",
+ "Blue": "Azul",
+ "Edit this color profile": "Editar este perfil de cor",
+ "New color profile…": "Novo perfil de cor…",
+ "Color profile": "Perfil de cor",
+ "Name": "Nome",
+ "Delete": "Excluir",
+ "Cancel": "Cancelar",
+ "Save": "Salvar",
+ "My colors": "Minhas cores",
+ "The screen shows the changes at once. They stay only after Save.": "A tela mostra as mudanças na hora. Elas só ficam depois de salvar.",
+ "Delete the color profile \"{name}\"?": "Excluir o perfil de cor \"{name}\"?"
 }

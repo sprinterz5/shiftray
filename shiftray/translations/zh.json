@@ -545,5 +545,22 @@
  "Scenery": "风景",
  "Cinema": "影院",
  "Eyecare": "护眼",
- "The laptop's own screen only. Accurate uses ASUS's calibration for this panel, downloaded from ASUS when first chosen. The other modes use the same color curves as ASUS GameVisual. Default brings back what KDE had.": "仅用于笔记本自带的屏幕。“准确”使用 ASUS 为此面板提供的校准文件，首次选择时从 ASUS 下载。其他模式使用与 ASUS GameVisual 相同的色彩曲线。“默认”恢复 KDE 原来的设置。"
+ "The laptop's own screen only. Accurate uses ASUS's calibration for this panel, downloaded from ASUS when first chosen. Vivid+ is this app's own, with more color. The other modes use the same color curves as ASUS GameVisual. Default brings back what KDE had.": "仅用于笔记本自带的屏幕。“准确”使用 ASUS 为此面板提供的校准文件，首次选择时从 ASUS 下载。鲜艳+ 是本应用自己的模式，色彩更浓。其他模式使用与 ASUS GameVisual 相同的色彩曲线。“默认”恢复 KDE 原来的设置。",
+ "Brightness": "亮度",
+ "Contrast": "对比度",
+ "Saturation": "饱和度",
+ "Warmth": "色温",
+ "Red": "红色",
+ "Green": "绿色",
+ "Blue": "蓝色",
+ "Edit this color profile": "编辑此颜色配置",
+ "New color profile…": "新建颜色配置…",
+ "Color profile": "颜色配置",
+ "Name": "名称",
+ "Delete": "删除",
+ "Cancel": "取消",
+ "Save": "保存",
+ "My colors": "我的颜色",
+ "The screen shows the changes at once. They stay only after Save.": "更改会立即显示在屏幕上，保存后才会保留。",
+ "Delete the color profile \"{name}\"?": "删除颜色配置“{name}”？"
 }

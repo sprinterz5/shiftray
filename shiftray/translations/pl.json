@@ -545,5 +545,22 @@
  "Scenery": "Krajobraz",
  "Cinema": "Kino",
  "Eyecare": "Ochrona wzroku",
- "The laptop's own screen only. Accurate uses ASUS's calibration for this panel, downloaded from ASUS when first chosen. The other modes use the same color curves as ASUS GameVisual. Default brings back what KDE had.": "Tylko dla ekranu samego laptopa. „Dokładne” używają kalibracji ASUS dla tej matrycy, pobieranej z serwera ASUS przy pierwszym wyborze. Pozostałe tryby używają tych samych krzywych kolorów co ASUS GameVisual. „Domyślne” przywracają to, co było w KDE."
+ "The laptop's own screen only. Accurate uses ASUS's calibration for this panel, downloaded from ASUS when first chosen. Vivid+ is this app's own, with more color. The other modes use the same color curves as ASUS GameVisual. Default brings back what KDE had.": "Tylko dla ekranu samego laptopa. „Dokładne” używają kalibracji ASUS dla tej matrycy, pobieranej z serwera ASUS przy pierwszym wyborze. Żywe+ to własny tryb tej aplikacji, z mocniejszymi kolorami. Pozostałe tryby używają tych samych krzywych kolorów co ASUS GameVisual. „Domyślne” przywracają to, co było w KDE.",
+ "Brightness": "Jasność",
+ "Contrast": "Kontrast",
+ "Saturation": "Nasycenie",
+ "Warmth": "Ciepło",
+ "Red": "Czerwony",
+ "Green": "Zielony",
+ "Blue": "Niebieski",
+ "Edit this color profile": "Edytuj ten profil kolorów",
+ "New color profile…": "Nowy profil kolorów…",
+ "Color profile": "Profil kolorów",
+ "Name": "Nazwa",
+ "Delete": "Usuń",
+ "Cancel": "Anuluj",
+ "Save": "Zapisz",
+ "My colors": "Moje kolory",
+ "The screen shows the changes at once. They stay only after Save.": "Ekran od razu pokazuje zmiany. Zostaną dopiero po zapisaniu.",
+ "Delete the color profile \"{name}\"?": "Usunąć profil kolorów „{name}”?"
 }

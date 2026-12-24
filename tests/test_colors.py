@@ -53,6 +53,31 @@ class Profiles(unittest.TestCase):
         self.assertEqual((at("rts", 0), at("rts", 255)), ([0, 0, 0], [232, 255, 255]))
         self.assertEqual((at("cinema", 0), at("cinema", 128)), ([20, 20, 31], [128, 128, 138]))
 
+    def kwin_takes(self, look):
+        """KWin's Colorimetry::isValid: a gamut not too small, with the white inside."""
+        found = tags(colors.make_profile("x", look))
+        xyz = [struct.unpack(">3i", found[t][8:20]) for t in (b"rXYZ", b"gXYZ", b"bXYZ")]
+        r, g, b = ((v[0] / sum(v), v[1] / sum(v)) for v in xyz)
+        white = (colors.D50[0] / sum(colors.D50), colors.D50[1] / sum(colors.D50))
+        area = lambda p, q, s: abs((q[0] - p[0]) * (s[1] - p[1]) - (s[0] - p[0]) * (q[1] - p[1])) / 2  # noqa: E731
+        whole = area(r, g, b)
+        return whole > 0.021 and abs(area(white, g, b) + area(r, white, b) + area(r, g, white) - whole) < 0.001
+
+    def test_user_look(self):
+        plain = colors.user_look({})
+        self.assertEqual([round(plain.channel(i, 0.3), 6) for i in range(3)], [0.3] * 3)
+        for values in ({"brightness": 50, "contrast": 50}, {"brightness": -50, "contrast": -50},
+                       {"brightness": 50, "contrast": -50}, {"warmth": 100, "blue": 50}, {"warmth": -100}):
+            look = colors.user_look(values)
+            for i in range(3):
+                points = [look.channel(i, x / 255) for x in range(256)]
+                self.assertEqual(points, sorted(points), values)
+        for saturation in (0, 60, 100, 160, 200, 900):
+            self.assertTrue(self.kwin_takes(colors.user_look({"saturation": saturation})), saturation)
+        warm, cold = colors.user_look({"warmth": 100}), colors.user_look({"warmth": -100})
+        self.assertLess(warm.channel(2, 1), warm.channel(0, 1))
+        self.assertLess(cold.channel(0, 1), cold.channel(2, 1))
+
     def test_pick(self):
         names = ["ConfigInstaller.xml", f"M_10DE_{PANEL}.icm", f"M_1002_{PANEL}.icm", "M_1002_FFFF0000.icm"]
         self.assertEqual(colors.pick_profile(names, PANEL, "1002"), f"M_1002_{PANEL}.icm")
@@ -90,6 +115,15 @@ class Kwin(unittest.TestCase):
         ok, _, before = colors.set_color_mode("default", before)
         self.assertEqual((ok, before), (True, None))
         self.assertEqual((self.state["path"], self.state["source"]), ("/home/me/my.panel.icc", "ICC"))
+
+    def test_user_profile_replaces_its_old_file(self):
+        for saturation in (120, 150):
+            ok, _, _ = colors.set_color_mode("user1", None, colors.user_look({"saturation": saturation}))
+            self.assertTrue(ok)
+            self.assertEqual(colors.color_mode(), "user1")
+        colors.set_color_mode("user10", None, colors.user_look({}))
+        self.assertEqual(sorted(n.partition("-")[0] for n in os.listdir(self.dir)), ["user1", "user10"])
+        self.assertIn(os.path.basename(self.state["path"]), os.listdir(self.dir))
 
     def test_file_of_an_older_version_is_not_the_users(self):
         self.state.update(path=os.path.join(self.dir, "warm-1.icm"), source="ICC")

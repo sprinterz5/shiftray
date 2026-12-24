@@ -115,7 +115,9 @@ from .colors import (  # noqa: F401
     asus_profile_zip,
     color_mode,
     color_modes,
+    remove_color_files,
     set_color_mode,
+    user_look,
 )
 from .battery import (  # noqa: F401
     one_shot_full_charge,

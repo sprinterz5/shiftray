@@ -275,7 +275,6 @@ class ExtraWindow(QtWidgets.QWidget):
             self.no_overdrive.setChecked(bool(self.cfg.get("no_overdrive")))
             self.no_overdrive.toggled.connect(self.on_no_overdrive)
             ol.addWidget(self.no_overdrive)
-        self.build_colors(ol)
         if main.optimized:
             self.usbc = check(tr("Keep GPU disabled on USB-C charger in Optimized mode"), 2)
             self.usbc.setChecked(bool(self.cfg.get("optimized_usbc")))
@@ -774,60 +773,6 @@ class ExtraWindow(QtWidgets.QWidget):
         self.cfg["topmost"] = on
         self.main.save()
         self.main.apply_topmost()
-
-    def build_colors(self, ol):
-        """Screen colors: only where KWin can load a profile for the laptop panel."""
-        labels = {"default": tr("Default"), "accurate": tr("Accurate (ASUS)"), "racing": tr("Racing"),
-                  "scenery": tr("Scenery"), "rts": "RTS/RPG", "fps": "FPS", "cinema": tr("Cinema"), "vivid": tr("Vivid"),
-                  "eyecare": tr("Eyecare")}
-        modes = hw.color_modes()
-        if not modes:
-            return
-        self.colors_row = QtWidgets.QWidget()
-        row = QtWidgets.QHBoxLayout(self.colors_row)
-        row.setContentsMargins(2, 4, 0, 2)
-        row.addWidget(QtWidgets.QLabel(tr("Screen colors")))
-        row.addStretch()
-        self.colors = w.RComboBox()
-        self.colors.setFixedWidth(146)
-        self.colors.setSizePolicy(QtWidgets.QSizePolicy.Fixed, QtWidgets.QSizePolicy.Fixed)
-        for mode in modes:
-            self.colors.addItem(labels[mode], mode)
-        self.colors.setToolTip(tr(
-            "The laptop's own screen only. Accurate uses ASUS's calibration for this panel, downloaded from "
-            "ASUS when first chosen. The other modes use the same color curves as ASUS GameVisual. Default "
-            "brings back what KDE had."))
-        self.colors.activated.connect(self.on_colors)
-        row.addWidget(self.colors)
-        ol.addWidget(self.colors_row)
-        self.main.bg(hw.color_mode, then=self.show_colors)
-
-    def show_colors(self, mode):
-        self.colors_row.setVisible(mode is not None)
-        self.colors.setCurrentIndex(max(0, self.colors.findData(mode)))
-
-    def on_colors(self, _index):
-        self.colors.setEnabled(False)  # the first Accurate waits for the download
-        self.main.bg(self.change_colors, self.colors.currentData(), self.cfg.get("colors_before"), then=self.colors_done)
-
-    @staticmethod
-    def change_colors(mode, before):
-        try:
-            result = hw.set_color_mode(mode, before)
-        except Exception as err:  # noqa: BLE001 - shown to the user, and the list must not stay disabled
-            result = False, str(err), before
-        return result, hw.color_mode()
-
-    def colors_done(self, done):
-        (ok, error, before), mode = done
-        self.cfg["colors_before"] = before
-        self.main.save()
-        self.colors.setEnabled(True)
-        self.colors.setCurrentIndex(max(0, self.colors.findData(mode)))
-        why = {"hdr": tr("HDR is on, and these colors work without it. Turn HDR off in KDE's display settings first."),
-               "none": tr("ASUS has no profile for this laptop's panel."),
-               "damaged": tr("The profile from ASUS arrived damaged. Try again later.")}
-        self.main.report_plain((ok, why.get(error, error)), tr("Screen colors"))
 
     def on_no_overdrive(self, on):
         self.cfg["no_overdrive"] = on

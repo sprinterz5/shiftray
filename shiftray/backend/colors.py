@@ -4,7 +4,7 @@ The modes are ASUS's GameVisual ones. On these laptops they are one curve per co
 numbers below give the same curves. Windows puts them on top of the panel's calibration, here they
 are used alone, so a small difference remains.
 "accurate" is that calibration: ASUS publishes a profile per model and panel, downloaded when it is
-first chosen.
+first chosen. "vividplus" is the app's own, and "user1", "user2"... are the user's (user_look).
 """
 import base64
 import hashlib
@@ -15,6 +15,7 @@ import re
 import struct
 import urllib.request
 import zipfile
+import zlib
 
 from .common import _read, run
 from .screen import _kscreen_panel, screen_backend
@@ -38,11 +39,17 @@ def _vivid(x):
     return x if v < 50 else (0.00309841 * v * v - 1.015873e-05 * v ** 3 + 0.870476 * v) / 255
 
 
-class Look:
-    """What becomes of red, green and blue: gain * curve(x) + offset, all from 0 to 1."""
+def _contrast(amount):
+    """An S curve: amount above 0 for more contrast, below for less."""
+    return lambda x: x + amount * (x * x * (3 - 2 * x) - x)
 
-    def __init__(self, gain=(1, 1, 1), offset=(0, 0, 0), curve=lambda x: x):
-        self.gain, self.offset, self.curve = gain, offset, curve
+
+class Look:
+    """What becomes of red, green and blue: gain * curve(x) + offset, all from 0 to 1. Saturation is
+    for the whole color, 1 leaves it."""
+
+    def __init__(self, gain=(1, 1, 1), offset=(0, 0, 0), curve=lambda x: x, saturation=1.0):
+        self.gain, self.offset, self.curve, self.saturation = gain, offset, curve, saturation
 
     def channel(self, i, x):
         return min(1.0, max(0.0, self.gain[i] * self.curve(x) + self.offset[i]))
@@ -57,13 +64,27 @@ LOOKS = {
     "vivid": Look(curve=_vivid),
     "eyecare": Look(gain=(1, 0.876, 0.631)),  # white at x 0.378, y 0.392 (about 4100 K), level 4 of 4
 }
+LOOKS["vividplus"] = Look(curve=_contrast(0.15), saturation=1.6)
 COLOR_MODES = ("default", "accurate", *LOOKS)
+WARM, COLD = LOOKS["eyecare"].gain, (0.8, 0.92, 1)  # the ends of the user's Warmth
 CURVE_POINTS = 256
+
+
+def user_look(values):
+    """The Look of a profile made in the app: brightness, contrast (-50..50), saturation (60..200),
+    warmth (-100..100), red, green, blue (50..100)."""
+    get = lambda key, normal=0: values.get(key, normal) / 100  # noqa: E731
+    contrast, power = _contrast(1.6 * get("contrast")), 2 ** (-1.6 * get("brightness"))
+    warmth, end = abs(get("warmth")), WARM if get("warmth") > 0 else COLD
+    gain = tuple(get(key, 100) * (1 - warmth * (1 - e)) for key, e in zip(("red", "green", "blue"), end))
+    return Look(gain=gain, curve=lambda x: contrast(x ** power), saturation=min(2.0, max(0.6, get("saturation", 100))))
 
 
 def make_profile(name, look):
     """A small ICC v2 display profile: sRGB primaries and gamma 2.2, which is what KWin assumes
-    without a profile, so only the look is seen; its curves are the calibration curves (vcgt)."""
+    without a profile, so only the look is seen. For more color the panel is said to have less of
+    it than sRGB, and KWin makes up for it; the look's curves are the calibration curves (vcgt)."""
+    less = 1 - 1 / look.saturation
     s15 = lambda *v: struct.pack(f">{len(v)}i", *(round(x * 65536) for x in v))  # noqa: E731
     xyz = lambda v: b"XYZ \0\0\0\0" + s15(*v)  # noqa: E731
     text = name.encode("ascii") + b"\0"
@@ -74,8 +95,8 @@ def make_profile(name, look):
         b"wtpt": xyz(D65),
         b"rTRC": curve, b"gTRC": curve, b"bTRC": curve,
     }
-    for tag, color in zip((b"rXYZ", b"gXYZ", b"bXYZ"), SRGB_D50):
-        tags[tag] = xyz(color)
+    for tag, color in zip((b"rXYZ", b"gXYZ", b"bXYZ"), SRGB_D50):  # each moves towards the gray of its own luminance
+        tags[tag] = xyz([(1 - less) * c + less * color[1] * w for c, w in zip(color, D50)])
     tags[b"vcgt"] = b"vcgt\0\0\0\0" + struct.pack(">I3H", 0, 3, CURVE_POINTS, 2) + b"".join(
         struct.pack(">H", round(65535 * look.channel(i, x / (CURVE_POINTS - 1)))) for i in range(3) for x in range(CURVE_POINTS))
     table, body, start = b"", b"", 128 + 4 + 12 * len(tags)
@@ -192,7 +213,7 @@ def _ours(state):
 def _mode_of(state):
     if _ours(state):
         mode = os.path.basename(state["path"]).partition("-")[0]
-        if mode in COLOR_MODES:
+        if mode in COLOR_MODES or mode == "preview" or re.fullmatch(r"user\d+", mode):
             return mode
     return "default"
 
@@ -204,8 +225,17 @@ def color_mode():
     return _mode_of(state) if state else None
 
 
-def set_color_mode(mode, before=None):
-    """-> (ok, error key or text, what KWin had before the first mode: kept by the caller and given
+def remove_color_files(mode, keep=None):
+    """A profile that changed has a new file name; the ones before it are of no use."""
+    for name in os.listdir(COLOR_DIR):
+        path = os.path.join(COLOR_DIR, name)
+        if name.startswith(mode + "-") and name.endswith(".icm") and path != keep:
+            os.remove(path)
+
+
+def set_color_mode(mode, before=None, look=None):
+    """look: for the modes that are not in LOOKS (the user's, and "preview" while one is made).
+    -> (ok, error key or text, what KWin had before the first mode: kept by the caller and given
     back as `before`, so that Default returns to the user's own profile)."""
     panel = _kscreen_panel()
     state = _color_state(panel[0]) if panel else None
@@ -226,8 +256,10 @@ def set_color_mode(mode, before=None):
             if not path:
                 return False, error, before
         else:
-            path = os.path.join(COLOR_DIR, f"{mode}-3.icm")  # a new number when a look changes: KWin keeps the old file
-            _write(path, make_profile(f"Shiftray {mode}", LOOKS[mode]))
+            data = make_profile(f"Shiftray {mode}", look or LOOKS[mode])
+            # named after its contents: KWin would keep the old colors of a file that changed
+            path = os.path.join(COLOR_DIR, f"{mode}-{zlib.crc32(data):08x}.icm")
+            _write(path, data)
         if not ours:
             before = {"path": state["path"], "source": state["source"]}
         want = {"path": path, "source": "ICC"}
@@ -235,4 +267,8 @@ def set_color_mode(mode, before=None):
     now = _color_state(panel[0])
     if not ok or not now or _mode_of(now) != mode:  # kscreen-doctor says 0 for some failures
         return False, out or "KWin did not take the color profile", before
+    if mode not in ("default", "accurate"):
+        remove_color_files(mode, want["path"])
+    if mode != "preview" and os.path.isdir(COLOR_DIR):
+        remove_color_files("preview")
     return True, "", None if mode == "default" else before

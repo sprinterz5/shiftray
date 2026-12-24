@@ -32,6 +32,7 @@ from .window_keys import KeysMixin
 from .window_update import UpdateMixin
 from .window_idle import IdleMixin, idle_available
 from .window_games import GamesMixin
+from .window_colors import ColorsMixin
 from .window_situations import SituationsMixin
 from .widgets import ECO, STANDARD, TURBO, CUSTOM, GRAY
 
@@ -158,7 +159,7 @@ class HoverTip(QtCore.QObject):
         return False
 
 
-class MainWindow(KeysMixin, UpdateMixin, IdleMixin, GamesMixin, SituationsMixin, QtWidgets.QWidget):
+class MainWindow(KeysMixin, UpdateMixin, IdleMixin, GamesMixin, SituationsMixin, ColorsMixin, QtWidgets.QWidget):
     def __init__(self, tray_available):
         super().__init__()
         self.cfg = load_config()
@@ -264,6 +265,7 @@ class MainWindow(KeysMixin, UpdateMixin, IdleMixin, GamesMixin, SituationsMixin,
         self.idle_proc = None
         QtWidgets.QApplication.instance().aboutToQuit.connect(self.stop_idle)
         QtWidgets.QApplication.instance().aboutToQuit.connect(self.stop_music)
+        QtWidgets.QApplication.instance().aboutToQuit.connect(self.stop_color_preview)
         if self.aura_effect() == "music" and hw.music_writable():
             QtCore.QTimer.singleShot(1500, self.start_music)
         self.apply_theme()
@@ -409,6 +411,7 @@ class MainWindow(KeysMixin, UpdateMixin, IdleMixin, GamesMixin, SituationsMixin,
         for b in (self.screen_auto, self.screen_60, self.screen_max):
             b.installEventFilter(self.screen_hover)
         lay.addWidget(holder)
+        self.build_colors(lay)
         lay.addWidget(self.screen_tip)
         return p
 

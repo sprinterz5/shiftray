@@ -545,5 +545,22 @@
  "Scenery": "Landschaft",
  "Cinema": "Kino",
  "Eyecare": "Augenschonend",
- "The laptop's own screen only. Accurate uses ASUS's calibration for this panel, downloaded from ASUS when first chosen. The other modes use the same color curves as ASUS GameVisual. Default brings back what KDE had.": "Nur für den eigenen Bildschirm des Laptops. „Genau“ nutzt die ASUS-Kalibrierung für dieses Panel, die bei der ersten Auswahl von ASUS geladen wird. Die anderen Modi nutzen dieselben Farbkurven wie ASUS GameVisual. „Standard“ stellt wieder her, was in KDE eingestellt war."
+ "The laptop's own screen only. Accurate uses ASUS's calibration for this panel, downloaded from ASUS when first chosen. Vivid+ is this app's own, with more color. The other modes use the same color curves as ASUS GameVisual. Default brings back what KDE had.": "Nur für den eigenen Bildschirm des Laptops. „Genau“ nutzt die ASUS-Kalibrierung für dieses Panel, die bei der ersten Auswahl von ASUS geladen wird. Kräftig+ ist ein eigener Modus dieser App mit kräftigeren Farben. Die anderen Modi nutzen dieselben Farbkurven wie ASUS GameVisual. „Standard“ stellt wieder her, was in KDE eingestellt war.",
+ "Brightness": "Helligkeit",
+ "Contrast": "Kontrast",
+ "Saturation": "Sättigung",
+ "Warmth": "Wärme",
+ "Red": "Rot",
+ "Green": "Grün",
+ "Blue": "Blau",
+ "Edit this color profile": "Dieses Farbprofil bearbeiten",
+ "New color profile…": "Neues Farbprofil…",
+ "Color profile": "Farbprofil",
+ "Name": "Name",
+ "Delete": "Löschen",
+ "Cancel": "Abbrechen",
+ "Save": "Speichern",
+ "My colors": "Meine Farben",
+ "The screen shows the changes at once. They stay only after Save.": "Der Bildschirm zeigt die Änderungen sofort. Sie bleiben erst nach dem Speichern.",
+ "Delete the color profile \"{name}\"?": "Farbprofil „{name}“ löschen?"
 }
