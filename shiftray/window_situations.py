@@ -102,7 +102,7 @@ class SituationsMixin:
         self.place_colors(on)
         if on:
             self.show_situations()
-        QtCore.QTimer.singleShot(0, lambda: self.setFixedHeight(self.root_layout.sizeHint().height()))
+        self.fit_height()
 
     def set_situations(self, on):
         self.cfg["situations_on"] = on
@@ -141,7 +141,7 @@ class SituationsMixin:
         self.cfg["situation_details_open"] = opened
         self.save()
         self.sit_body.setVisible(opened)
-        QtCore.QTimer.singleShot(0, lambda: self.setFixedHeight(self.root_layout.sizeHint().height()))
+        self.fit_height()
 
     def pick_situation(self, key):
         self.cfg["situation"] = key

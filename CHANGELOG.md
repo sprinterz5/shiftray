@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- The window started in the tray opened too low and squeezed its buttons; its height now always follows
+  what it shows.
+
 ## 0.15.1
 - Screen colors: the list was missing from the main window with Situations turned on.
 

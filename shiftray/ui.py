@@ -237,7 +237,7 @@ class MainWindow(KeysMixin, UpdateMixin, IdleMixin, GamesMixin, SituationsMixin,
         root.addWidget(self.build_battery())
         root.addWidget(self.build_footer())
         self.apply_situations_layout()
-        self.setFixedHeight(root.sizeHint().height())
+        self.fit_height()
 
         if self.cfg.get("calibration_backup"):
             # the app quit mid-calibration: undo the 100% Turbo curves first
@@ -791,7 +791,7 @@ class MainWindow(KeysMixin, UpdateMixin, IdleMixin, GamesMixin, SituationsMixin,
             self.banner.setText(tr("Not running: {names}. Settings cannot be changed. Click here to start.",
                                    names=names))
         self.banner.setVisible(bool(missing))
-        self.setFixedHeight(self.root_layout.sizeHint().height())
+        self.fit_height()
 
     def flash_banner(self):
         self.banner.setStyleSheet(f"color: {TURBO.name()}; font-weight: bold;")
@@ -955,8 +955,22 @@ class MainWindow(KeysMixin, UpdateMixin, IdleMixin, GamesMixin, SituationsMixin,
         self.bg(lambda: (hw.gpu_mode(), hw.gpu_pending(), hw.dgpu_power(blocked=eco)), then=self.show_gpu,
                 key=key)
 
+    def fit_height(self):
+        """The fixed height follows what the window shows, or the rows would be squeezed. In the tray
+        Qt does not lay the window out and sizes read there are old: showEvent asks again."""
+        lay = self.root_layout
+        lay.invalidate()
+        self.setFixedHeight(lay.totalHeightForWidth(self.width()) if lay.hasHeightForWidth() else lay.sizeHint().height())
+
+    def event(self, event):
+        done = super().event(event)
+        if event.type() == QtCore.QEvent.LayoutRequest and hasattr(self, "root_layout"):
+            self.fit_height()  # something in the window appeared, went away or changed its size
+        return done
+
     def showEvent(self, event):
         super().showEvent(event)
+        self.fit_height()
         if hasattr(self, "slow"):  # opened from the tray: catch up at once
             QtCore.QTimer.singleShot(0, self.refresh_slow)
         # the windows that were open when this one closed come back, beside it (KWin script)
@@ -1131,7 +1145,7 @@ class MainWindow(KeysMixin, UpdateMixin, IdleMixin, GamesMixin, SituationsMixin,
         if self.gpu_tip.height() != height:
             self.gpu_tip.setFixedHeight(height)
             # layouts pick the new height up on the next event loop pass
-            QtCore.QTimer.singleShot(0, lambda: self.setFixedHeight(self.root_layout.sizeHint().height()))
+            self.fit_height()
 
     def on_gpu_tip_clicked(self):
         if self.gpu_tip.objectName() != "pending":
@@ -1558,7 +1572,7 @@ class MainWindow(KeysMixin, UpdateMixin, IdleMixin, GamesMixin, SituationsMixin,
         visible = bool(found)
         if visible != self.conflict_line.isVisible():
             self.conflict_line.setVisible(visible)
-            QtCore.QTimer.singleShot(0, lambda: self.setFixedHeight(self.root_layout.sizeHint().height()))
+            self.fit_height()
 
     def after_setup(self):
         """Setup changed services, packages or the key rule: pick them up."""

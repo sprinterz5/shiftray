@@ -88,7 +88,7 @@ class ColorsMixin:
             self.cfg["color_mode"] = mode
         self.fill_colors()
         self.colors_row.show()
-        QtCore.QTimer.singleShot(0, lambda: self.setFixedHeight(self.root_layout.sizeHint().height()))
+        self.fit_height()
 
     def on_colors(self, _index):
         mode = self.colors.currentData()
