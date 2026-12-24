@@ -81,7 +81,7 @@ class SetupScript(unittest.TestCase):
         keys = {c.key for c in sc.changes()}
         with mock.patch.object(setup, "distro", return_value="debian"):
             self.assertTrue(setup.todo_changes({"terra", "asusd", "python", "swayidle", "cardwire", "ppd",
-                                                "keys", "boost", "bpf_lsm", "ogc", "tuatara"}) <= keys)
+                                                "keys", "boost", "bpf_lsm", "ogc", "tuatara", "audio_sleep"}) <= keys)
 
 
 class SystemChanges(unittest.TestCase):

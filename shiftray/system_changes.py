@@ -181,6 +181,11 @@ def changes():
                tr("A udev rule lets your user group set the keyboard color directly, so the Music effect "
                   "can change it many times a second without asusd writing its config file each time."),
                LOW, True, lambda: os.path.exists(hw.MUSIC_RULE), undo_root=hw.MUSIC_UNDO),
+        Change("audio_sleep", tr("Sound chips may sleep (NVIDIA GPU)"),
+               tr("A modprobe file lets the sound driver sleep again, so the NVIDIA GPU's HDMI audio no longer "
+                  "keeps the GPU on. Your own sound settings stay in their files. Undo removes it; then the GPU"
+                  " stays awake again."),
+               LOW, True, lambda: os.path.exists(hw.AUDIO_SLEEP_FILE), undo_root=hw.AUDIO_SLEEP_UNDO),
         Change("deep_sleep", tr("Deep sleep (kernel option)"),
                tr("Adds mem_sleep_default=deep to the kernel command line, so the laptop sleeps in S3."),
                HIGH, True, _deep_sleep_applied, undo_root=DEEP_SLEEP_UNDO),

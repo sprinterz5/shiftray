@@ -529,5 +529,9 @@
  "Where asusctl comes from on openSUSE Tumbleweed (Fyra Labs, asusctl's guide).": "openSUSE Tumbleweed 上 asusctl 的来源（Fyra Labs，asusctl 指南）。",
  "Cardwire (Eco / Standard) needs one kernel setting, BPF LSM, which Fedora and Arch have on and Ubuntu and Debian leave off. Setup turns it on with a boot option (bpf added to lsm=); it works after a restart and can be undone in System changes.": "Cardwire（Eco / Standard）需要一项内核设置 BPF LSM：Fedora 和 Arch 默认开启，Ubuntu 和 Debian 默认关闭。Setup 通过启动选项开启它（在 lsm= 中加入 bpf）；重启后生效，可在 System changes 中撤销。",
  "Cardwire, which switches Eco / Standard, needs one kernel setting: BPF LSM. Fedora and Arch have it on; Ubuntu and Debian leave it off.\n\nShiftray's Setup turns it on by adding bpf to the kernel's boot options (lsm=). It takes effect after a restart and can be undone in Extra → System changes.\n\nTurn it on?": "用于切换 Eco / Standard 的 Cardwire 需要一项内核设置：BPF LSM。Fedora 和 Arch 默认开启；Ubuntu 和 Debian 默认关闭。\n\nShiftray 的 Setup 会在内核启动选项（lsm=）中加入 bpf 来开启它。重启后生效，可在 Extra → System changes 中撤销。\n\n要开启吗？",
- "Turn it on": "开启"
+ "Turn it on": "开启",
+ "NVIDIA GPU can sleep": "NVIDIA 显卡可以休眠",
+ "The sound driver is told never to sleep (power_save=0, a common tip against clicks in headphones). That keeps the NVIDIA GPU's HDMI audio on, and the whole GPU with it, in Eco too: more battery used, more heat. Lets sound chips sleep again. If headphones click afterwards, undo it in System changes.": "声卡驱动被禁止休眠（power_save=0，常见的消除耳机爆音的办法）。这会让 NVIDIA 显卡的 HDMI 音频一直开启，整块显卡也随之无法休眠，Eco 模式下也一样：更耗电、更热。此项让声音芯片重新可以休眠。如果之后耳机出现爆音，可在“系统更改”中撤销。",
+ "Sound chips may sleep (NVIDIA GPU)": "声音芯片可以休眠（NVIDIA 显卡）",
+ "A modprobe file lets the sound driver sleep again, so the NVIDIA GPU's HDMI audio no longer keeps the GPU on. Your own sound settings stay in their files. Undo removes it; then the GPU stays awake again.": "一个 modprobe 文件让声卡驱动重新可以休眠，HDMI 音频不再使 NVIDIA 显卡保持开启。你自己的声音设置仍保留在原文件中。撤销会删除该文件，之后显卡又会保持唤醒。"
 }

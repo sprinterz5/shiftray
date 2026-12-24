@@ -330,6 +330,35 @@ def scan_games(known):
     return now
 
 
+HDA_PARAMS = "/sys/module/snd_hda_intel/parameters"
+AUDIO_SLEEP_FILE = "/etc/modprobe.d/zz-shiftray-audio-sleep.conf"  # zz: modprobe takes the last value
+
+
+def dgpu_audio_awake():
+    """The sound driver is told never to sleep (power_save=0 or power_save_controller=N, a common tip
+    against clicks in headphones). It counts for every sound chip, so the NVIDIA GPU's HDMI audio
+    stays on too, and with it the whole GPU: never D3cold, in Eco either. /proc/asound names the
+    card in Eco as well, when Cardwire hides its sysfs files."""
+    if "HDA NVidia" not in (_read("/proc/asound/cards") or ""):
+        return False
+    return (_read(os.path.join(HDA_PARAMS, "power_save")) == "0"
+            or _read(os.path.join(HDA_PARAMS, "power_save_controller")) in ("N", "0"))
+
+
+def audio_sleep_script():
+    """Root lines: sound chips may sleep again, now and after boot; the user's own files stay. A
+    chip already idle does not look at the new setting by itself: reading its codec wakes it for a
+    moment, and it falls asleep under the new rules."""
+    return (f"printf '%s\\n' '# Shiftray: lets the NVIDIA GPU sleep (its HDMI audio kept it on)' "
+            f"'options snd_hda_intel power_save=1 power_save_controller=Y' > {AUDIO_SLEEP_FILE} && "
+            f"chmod 644 {AUDIO_SLEEP_FILE} && echo Y > {HDA_PARAMS}/power_save_controller && "
+            f"echo 1 > {HDA_PARAMS}/power_save || exit 1\n"
+            "cat /proc/asound/card*/codec* >/dev/null 2>&1 || true\n")
+
+
+AUDIO_SLEEP_UNDO = f"rm -f {AUDIO_SLEEP_FILE} && echo 0 > {HDA_PARAMS}/power_save"
+
+
 def cardwire_last_blocked():
     """(pid, name) of the newest process Cardwire kept off the dGPU (Eco), or None."""
     ok, out = run("busctl", "--system", "call", CARDWIRE, CARDWIRE_PATH, CARDWIRE + ".Logger",

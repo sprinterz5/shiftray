@@ -111,6 +111,27 @@ class CardwireLookup(unittest.TestCase):
             self.assertTrue(gpu.cardwire_dgpu().endswith("/Gpu/1"))
 
 
+class AudioKeepsDgpuAwake(unittest.TestCase):
+    """power_save=0 for snd_hda_intel keeps the NVIDIA HDMI audio, and so the GPU, out of D3cold."""
+    def awake(self, cards, save, controller):
+        files = {"/proc/asound/cards": cards, gpu.HDA_PARAMS + "/power_save": save,
+                 gpu.HDA_PARAMS + "/power_save_controller": controller}
+        with mock.patch.object(gpu, "_read", side_effect=files.get):
+            return gpu.dgpu_audio_awake()
+
+    def test_when(self):
+        nvidia = "0 [NVidia         ]: HDA-Intel - HDA NVidia"
+        self.assertTrue(self.awake(nvidia, "0", "N"))
+        self.assertTrue(self.awake(nvidia, "0", "Y"))
+        self.assertTrue(self.awake(nvidia, "1", "N"))
+        self.assertFalse(self.awake(nvidia, "1", "Y"))
+        self.assertFalse(self.awake("1 [Generic        ]: HDA-Intel - HD-Audio Generic", "0", "N"))
+        self.assertFalse(self.awake(None, None, None))
+
+    def test_script_is_valid_shell(self):
+        self.assertEqual(subprocess.run(["sh", "-n"], input=gpu.audio_sleep_script(), text=True).returncode, 0)
+
+
 class KeyboardPower(unittest.TestCase):
     """asusctl after 6.5.0 reads a missing --shutdown as off; older ones do not know the option."""
     def sent(self, usage, shutdown):

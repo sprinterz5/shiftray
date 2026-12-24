@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- **Eco: finds the sound setting that keeps the NVIDIA GPU awake.** `snd_hda_intel power_save=0`, a common
+  tip against clicks in headphones, also keeps the GPU's HDMI audio on, and the GPU never reaches D3cold,
+  not even in Eco. Setup now says so and lets sound chips sleep again with a modprobe file of its own
+  (yours stay as they are); Undo in System changes.
 - **Ready for Cardwire 0.13 and the next asusctl** (checked against their code; neither is released yet).
   Cardwire 0.13 describes a GPU differently, so the app would no longer have found the NVIDIA GPU
   there: no apps keeping it awake, no power state in Eco. The next asusctl can turn the keyboard light

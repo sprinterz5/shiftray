@@ -198,6 +198,12 @@ def checks():
                        names=", ".join(daemons)))
         row["units"] = daemons
         rows.append(row)
+    if hw.dgpu_audio_awake():
+        rows.append(check("audio_sleep", "NVIDIA GPU can sleep", False, RECOMMENDED,
+                          "The sound driver is told never to sleep (power_save=0, a common tip against clicks in "
+                          "headphones). That keeps the NVIDIA GPU's HDMI audio on, and the whole GPU with it, in Eco "
+                          "too: more battery used, more heat. Lets sound chips sleep again. If headphones click "
+                          "afterwards, undo it in System changes."))
     rows.append(check("keys", "Laptop keys (Fn+F4 and others)",
                       any(os.path.exists(f"{d}/{name}") for d in ("/etc/udev/rules.d", "/usr/lib/udev/rules.d")
                           for name in (hotkeys.RULE_NAME, hotkeys.LEGACY_RULE_NAME))
@@ -249,7 +255,8 @@ def checks():
 
 def todo_changes(todo):
     """Setup rows to fix -> the system_changes keys they make."""
-    keys = {k for k in todo if k in ("terra", "ogc", "tuatara", "cardwire", "keys", "boost", "bpf_lsm", "music")}
+    keys = {k for k in todo if k in ("terra", "ogc", "tuatara", "cardwire", "keys", "boost", "bpf_lsm", "music",
+                                "audio_sleep")}
     if "ppd" in todo:
         keys.add("profiles_masked")
     if "cardwire" in todo and distro() == "debian":
@@ -375,6 +382,8 @@ def script(rows):
         lines += ["step 'Power profiles: asusd only'", f"systemctl mask --now {' '.join(u + '.service' for u in units)}"]
     if "music" in todo:
         lines += ["step 'Music keyboard effect'", hw.music_access_script().rstrip("\n")]
+    if "audio_sleep" in todo:
+        lines += ["step 'NVIDIA GPU can sleep'", hw.audio_sleep_script().rstrip("\n")]
     if "boost" in todo:
         lines += ["step 'CPU Boost switch'", hw.boost_access_script().rstrip("\n")]
     stop = [r["conflict"] for r in rows if r["key"] in todo and r.get("conflict")]

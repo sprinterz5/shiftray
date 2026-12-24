@@ -257,6 +257,14 @@ is on that port, the NVIDIA GPU stays awake.
 </details>
 
 <details>
+<summary><b>The NVIDIA GPU never sleeps, even in Eco</b></summary>
+
+`cat /sys/module/snd_hda_intel/parameters/power_save` prints `0`? Then the sound driver may never sleep
+(a common tip against clicks in headphones), and the GPU's HDMI audio keeps the whole GPU on. Setup
+finds this and offers to fix it; Undo is in **Extra → System changes**.
+</details>
+
+<details>
 <summary><b>It uses 100 MB of memory</b></summary>
 
 That is the AppImage. Most of it is Python and Qt: an empty Qt window with a tray icon
