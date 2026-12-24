@@ -382,6 +382,11 @@ DESKTOP_GPU_USERS = {"kwin_wayland", "kwin_x11", "Xwayland", "Xorg", "plasmashel
                      "mutter", "sddm-greeter", "gdm-x-session"}
 
 
+# the driver's control file, opened just by looking for GPUs (Telegram, plasmashell). Holding only
+# this one lets the GPU sleep: seen in D3cold with three programs on it
+NVIDIA_CONTROL = "/dev/nvidiactl"
+
+
 def gpu_apps():
     """Own processes holding the NVIDIA GPU open -> (apps that can be closed, desktop parts that can't)."""
     apps, desktop = [], []
@@ -402,7 +407,7 @@ def gpu_apps():
         for fd in fds:
             try:
                 target = os.readlink(f"/proc/{pid}/fd/{fd}")
-                if target.startswith(nodes[0]) or target in nodes[1:]:
+                if target != NVIDIA_CONTROL and (target.startswith(nodes[0]) or target in nodes[1:]):
                     break
             except OSError:
                 continue
@@ -504,6 +509,7 @@ def dgpu_users():
     names, i = set(), 1
     while i < len(words):
         count = int(words[i + 1]) if words[i + 1].isdigit() else 0
-        names.update(words[i + 2:i + 2 + count])
+        if words[i] != NVIDIA_CONTROL:
+            names.update(words[i + 2:i + 2 + count])
         i += 2 + count
     return sorted(names - DGPU_SYSTEM_USERS)

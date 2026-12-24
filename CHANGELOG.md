@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Programs that only looked for a GPU (Telegram does) are no longer named as keeping the NVIDIA GPU
+  awake, nor offered to be closed: `/dev/nvidiactl` alone lets it sleep.
 - **Eco: finds the sound setting that keeps the NVIDIA GPU awake.** `snd_hda_intel power_save=0`, a common
   tip against clicks in headphones, also keeps the GPU's HDMI audio on, and the GPU never reaches D3cold,
   not even in Eco. Setup now says so and lets sound chips sleep again with a modprobe file of its own

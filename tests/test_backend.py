@@ -58,6 +58,12 @@ class Cardwire(unittest.TestCase):
                 mock.patch.object(gpu, "run", return_value=(True, out)):
             self.assertEqual(gpu.dgpu_users(), ["firefox", "steam"])  # the desktop's own are left out
 
+    def test_control_file_alone_does_not_keep_the_gpu_awake(self):
+        out = 'a{sas} 3 "/dev/nvidia0" 1 "game" "/dev/nvidiactl" 3 "kwin_wayland" "Telegram" "game" "/dev/dri/card0" 0'
+        with mock.patch.object(gpu, "cardwire_dgpu", return_value="/gpu"), \
+                mock.patch.object(gpu, "run", return_value=(True, out)):
+            self.assertEqual(gpu.dgpu_users(), ["game"])
+
     def test_last_blocked(self):
         out = 'a((tu)usus) 2 1700000000 5 111 "chrome" 1 "" 1700000100 7 4242 "game.exe" 1 "steam_app_1"'
         with mock.patch.object(gpu, "run", return_value=(True, out)):
