@@ -76,6 +76,9 @@
   </provides>
 
   <releases>
+    <release version="0.16.0" date="2026-12-25">
+      <description><p>NVIDIA clock offsets for each mode (off by default), and terminal commands: --mode, --gpu, --limit and --status. Clicking through the modes quickly now always ends in the last one clicked.</p></description>
+    </release>
     <release version="0.15.2" date="2026-12-24">
       <description><p>The main window is no longer too low, with squeezed buttons, when the app starts in the tray.</p></description>
     </release>

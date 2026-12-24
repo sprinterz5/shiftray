@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.16.0
 - **NVIDIA clock offsets** (Fans and Power → GPU): core ±250 MHz and memory ±500 MHz for each mode, off by
   default; driver 555 or newer. Turning them on asks for the password once and installs a root program that
   can set these two numbers and nothing else (Extra → System changes undoes it). After a hang they stay off
