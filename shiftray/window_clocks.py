@@ -10,6 +10,7 @@ the GPU is awake anyway. A mark on disk stays while offsets are set: found after
 the box goes off until the user turns it on again.
 """
 import os
+import threading
 
 from . import backend as hw
 from .config import CONFIG_DIR
@@ -23,6 +24,8 @@ NONE = (0, 0)
 class ClocksMixin:
     clocks_set = NONE     # what the driver has now; None: not known (an earlier run, or after sleep)
     clocks_busy = False
+    clocks_quit = False
+    clocks_lock = threading.Lock()  # one change at a time, and none after the one at quit
 
     def start_clocks(self):
         """Once at start, before anything is set."""
@@ -49,17 +52,18 @@ class ClocksMixin:
     def clocks_key(self):
         return self.cfg.get("active_mode") or self.last_profile
 
-    def clocks_of_mode(self):
-        """The offsets chosen for the current mode, applied or not."""
-        core, memory = self.cfg.get("gpu_clocks", {}).get(self.clocks_key(), NONE)
+    def clocks_of_mode(self, key=None):
+        """The offsets chosen for a mode (the current one), applied or not."""
+        core, memory = self.cfg.get("gpu_clocks", {}).get(key or self.clocks_key(), NONE)
         return core, memory
 
-    def keep_clocks(self, core, memory):
+    def keep_clocks(self, key, core, memory):
+        """key: the mode the Fans window shows. After Fn+F5 it can be ahead of clocks_key()."""
         clocks = self.cfg.setdefault("gpu_clocks", {})
         if core or memory:
-            clocks[self.clocks_key()] = [core, memory]
+            clocks[key] = [core, memory]
         else:
-            clocks.pop(self.clocks_key(), None)
+            clocks.pop(key, None)
         self.save()
         self.apply_clocks()
 
@@ -81,8 +85,12 @@ class ClocksMixin:
         want = self.clocks_of_mode() if on else NONE
         if want == self.clocks_set:
             return
-        # asleep it runs nothing, and setting them would wake it; Eco hides it from programs
-        if self.gpu_current == "Integrated" or hw.dgpu_power() != "active":
+        if self.gpu_current == "Integrated":  # Eco hides it from programs, and from this one
+            return
+        # Asleep it runs nothing, so new offsets wait until it wakes. Those of the mode just left do
+        # not: a game would start on them. That wakes the GPU for a few seconds.
+        old = self.clocks_set not in (None, NONE) or (self.clocks_set is None and want == NONE)
+        if not old and hw.dgpu_power() != "active":
             return
         if not hw.clocks_allowed():  # undone in System changes (that also put them back to zero)
             self.cfg.pop("gpu_clocks_on", None)
@@ -95,9 +103,12 @@ class ClocksMixin:
         def job():
             if want != NONE and not hw.mark_clocks(CLOCKS_MARK):
                 return False, "could not write the settings folder"
-            return hw.set_clocks(*want)
+            with self.clocks_lock:
+                return (False, "") if self.clocks_quit else hw.set_clocks(*want)
 
         def done(result):
+            if self.clocks_quit:
+                return
             self.clocks_busy = False
             if result[0]:
                 log.info(f"GPU clock offsets -> core {want[0]}, memory {want[1]} MHz")
@@ -116,9 +127,11 @@ class ClocksMixin:
 
     def stop_clocks(self):
         """Quitting: nobody would follow the mode any more, so the card gets its own clocks back."""
-        if self.clocks_set == NONE:
+        self.clocks_quit = True
+        if self.clocks_set == NONE and not self.clocks_busy:
             return
-        if self.gpu_current != "Integrated" and hw.clocks_allowed() and hw.set_clocks(*NONE)[0]:
-            self.forget_clocks_mark()
-        else:
-            hw.mark_clocks(CLOCKS_MARK, quit_well=True)
+        with self.clocks_lock:  # a change on its way ends first
+            if self.gpu_current != "Integrated" and hw.clocks_allowed() and hw.set_clocks(*NONE)[0]:
+                self.forget_clocks_mark()
+            else:
+                hw.mark_clocks(CLOCKS_MARK, quit_well=True)

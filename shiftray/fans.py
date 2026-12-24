@@ -744,17 +744,21 @@ class FansWindow(QtWidgets.QWidget):
         self.show_boost()
         self.show_clocks()
 
+    def clocks_key(self):
+        """The mode on screen; the main window can notice a change from outside up to 2 s later."""
+        return self.main.cfg.get("active_mode") or self.profile
+
     def show_clocks(self):
         if not self.clocks:
             return
-        for panel, value in zip(self.clocks.values(), self.main.clocks_of_mode()):
+        for panel, value in zip(self.clocks.values(), self.main.clocks_of_mode(self.clocks_key())):
             if not panel.track.dragging:
                 panel.track.set_value(value)
                 panel.show_value(panel.track.value)
         self.apply_clocks.setChecked(bool(self.main.cfg.get("gpu_clocks_on")))
 
     def on_clocks(self, _value):
-        self.main.keep_clocks(*(panel.track.value for panel in self.clocks.values()))
+        self.main.keep_clocks(self.clocks_key(), *(panel.track.value for panel in self.clocks.values()))
 
     def on_apply_clocks(self, on):
         if not on or hw.clocks_allowed():

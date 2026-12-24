@@ -76,8 +76,34 @@ class Apply(Base):
         w.apply_clocks()
         w.set_clocks_on(False)
         self.assertEqual(self.sent[-1][0], (0, 0))
-        w.keep_clocks(50, 0)  # stored, not applied
+        w.keep_clocks("performance", 50, 0)  # stored, not applied
         self.assertEqual((len(self.sent), w.cfg["gpu_clocks"]["performance"]), (2, [50, 0]))
+
+    def test_the_old_modes_offsets_do_not_wait_for_the_gpu_to_wake(self):
+        w = Window(gpu_clocks={"performance": [100, 200], "quiet": [-50, 0]})
+        w.last_profile = "performance"
+        w.apply_clocks()
+        self.power, w.last_profile = "suspended", "balanced"
+        w.apply_clocks()
+        self.assertEqual(self.sent[-1][0], (0, 0))
+        w.last_profile = "quiet"
+        w.apply_clocks()
+        self.assertEqual(len(self.sent), 2)  # nothing old in the card: new ones wait
+
+    def test_quit_while_a_change_is_on_its_way(self):
+        w, jobs = Window(), []
+        w.last_profile = "performance"
+        w.bg = lambda fn, then: jobs.append((fn, then))
+        w.apply_clocks()
+        w.stop_clocks()
+        jobs[0][1](jobs[0][0]())
+        self.assertEqual([v for v, _ in self.sent], [(0, 0)])
+
+    def test_the_window_can_be_ahead_of_the_main_one(self):
+        w = Window()
+        w.last_profile = "performance"
+        w.keep_clocks("balanced", 10, 0)
+        self.assertEqual(w.cfg["gpu_clocks"], {"performance": [100, 200], "balanced": [10, 0]})
 
     def test_an_error_is_told_once(self):
         self.answer = (False, "no")
