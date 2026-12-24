@@ -6,7 +6,7 @@ import unittest
 from unittest import mock
 
 from shiftray import backend as hw
-from shiftray.backend import battery, gpu
+from shiftray.backend import battery, gpu, keyboard
 
 
 class Facade(unittest.TestCase):
@@ -102,6 +102,32 @@ class CardwireLookup(unittest.TestCase):
             self.assertTrue(gpu.cardwire_dgpu().endswith("/Gpu/1"))
             self.assertTrue(gpu.cardwire_dgpu().endswith("/Gpu/1"))
             self.assertEqual(run.call_count, 2)
+
+    def test_cardwire_013_gives_a_type_instead_of_flags(self):
+        answers = [(True, 'ssuubussa{sv} "AMD Radeon 660M" "0000:36:00.0" 128 1 true 0 "AMD" "amdgpu" 0'),
+                   (True, 'ssuubussa{sv} "NVIDIA GeForce RTX 4060 Laptop GPU" "0000:01:00.0" 129 0 false 1 '
+                          '"Nvidia" "nvidia" 1 "nvidia_minor" u 0')]
+        with mock.patch.object(gpu, "run", side_effect=answers):
+            self.assertTrue(gpu.cardwire_dgpu().endswith("/Gpu/1"))
+
+
+class KeyboardPower(unittest.TestCase):
+    """asusctl after 6.5.0 reads a missing --shutdown as off; older ones do not know the option."""
+    def sent(self, usage, shutdown):
+        keyboard._tuf_shutdown.clear()
+        self.addCleanup(keyboard._tuf_shutdown.clear)
+        with mock.patch.object(keyboard, "run", return_value=(True, usage)) as run, \
+                mock.patch.object(keyboard, "get_aura_power", return_value={"shutdown": shutdown}):
+            keyboard.set_aura_power(True, False, True)
+        return run.call_args.args
+
+    def test_new_asusctl_keeps_the_setting(self):
+        usage = "Usage: asusctl aura power-tuf [--awake <awake>] [--shutdown <shutdown>]"
+        self.assertEqual(self.sent(usage, True)[-2:], ("--shutdown", "true"))
+        self.assertEqual(self.sent(usage, False)[-2:], ("--shutdown", "false"))
+
+    def test_old_asusctl_is_not_given_it(self):
+        self.assertNotIn("--shutdown", self.sent("Usage: asusctl aura power-tuf [--awake <awake>]", True))
 
 
 class Games(unittest.TestCase):

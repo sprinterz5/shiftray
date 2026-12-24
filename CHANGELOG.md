@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- **Ready for Cardwire 0.13 and the next asusctl** (checked against their code; neither is released yet).
+  Cardwire 0.13 describes a GPU differently, so the app would no longer have found the NVIDIA GPU
+  there: no apps keeping it awake, no power state in Eco. The next asusctl can turn the keyboard light
+  off while shutting down; changing the other light switches in Extra keeps that setting.
 - **Setup checked against asusctl's and Cardwire's current guides, for every distribution:**
   - Arch: adds OpenGamingCollective's pacman repository (its key, `[ogc]`, one `pacman -Syu`) when
     asusctl or Cardwire are not in the configured repositories; `pacman -S asusctl` failed before.

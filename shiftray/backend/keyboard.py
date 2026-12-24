@@ -72,10 +72,25 @@ def get_aura_power():
     return {k: v == "true" for k, v in re.findall(r"(boot|awake|sleep|shutdown):\s*(true|false)", m.group(1))}
 
 
+_tuf_shutdown = []
+
+
+def _has_tuf_shutdown():
+    """asusctl after 6.5.0 has power-tuf --shutdown, and takes a missing one as "off"."""
+    if not _tuf_shutdown:
+        ok, out = run("asusctl", "aura", "power-tuf", "--help", timeout=5)
+        if not ok:
+            return False
+        _tuf_shutdown.append("--shutdown" in out)
+    return _tuf_shutdown[0]
+
+
 def set_aura_power(awake, boot, sleep):
     flag = lambda b: "true" if b else "false"
+    # the app has no switch for the light while shutting down: what is set stays
+    keep = ["--shutdown", flag((get_aura_power() or {}).get("shutdown"))] if _has_tuf_shutdown() else []
     return run("asusctl", "aura", "power-tuf", "--awake", flag(awake), "--keyboard",
-               "--boot", flag(boot), "--sleep", flag(sleep))
+               "--boot", flag(boot), "--sleep", flag(sleep), *keep)
 
 
 def get_aura_speed():

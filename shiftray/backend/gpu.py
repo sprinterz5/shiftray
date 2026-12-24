@@ -443,10 +443,12 @@ def cardwire_dgpu():
             if not ok:
                 break
             try:
-                fields = shlex.split(out)  # ssuubbbbssbs name pci render card default discrete ...
+                # 0.12: ssuubbbbssbs name pci render card default discrete(bool) ...
+                # 0.13: ssuubussa{sv} name pci render card default type(0 integrated, 1 discrete, ...) ...
+                fields = shlex.split(out)
             except ValueError:
                 continue
-            if len(fields) > 6 and fields[5] == "false" and fields[6] == "true":
+            if len(fields) > 6 and fields[5] == "false" and fields[6] in ("true", "1"):
                 _cardwire_dgpu.append(path)
                 break
         if not _cardwire_dgpu:
