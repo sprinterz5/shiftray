@@ -20,6 +20,6 @@ pkgbase = shiftray
 	optdepends = swayidle: keyboard backlight timeout
 	optdepends = libkscreen: refresh rate on KDE Plasma
 	source = shiftray-0.15.0.tar.gz::https://github.com/sprinterz5/shiftray/archive/v0.15.0.tar.gz
-	sha256sums = c51d77b25467744a16efa0d429b328059d44f4c23f311e3354603e0f52be8594
+	sha256sums = dc5877772bb1cc55535f65824f5c090a8234ed7a22dec7f824673c90ff4b2492
 
 pkgname = shiftray
