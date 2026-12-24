@@ -1,6 +1,12 @@
 import sys
 
-from . import migrate
+from . import cli
+
+CODE = cli.run(sys.argv[1:])  # --mode turbo, --status...: answered by the running app
+if CODE is not None:
+    sys.exit(CODE)
+
+from . import migrate  # noqa: E402
 
 MIGRATED = migrate.run()  # before anything reads the settings
 

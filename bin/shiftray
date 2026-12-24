@@ -4,6 +4,12 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.realpath(__file__))))  # the repository root
+from shiftray import cli  # noqa: E402
+
+CODE = cli.run(sys.argv[1:])  # --mode turbo, --status...: answered by the running app
+if CODE is not None:
+    sys.exit(CODE)
+
 from shiftray import migrate  # noqa: E402  before anything reads the settings
 MIGRATED = migrate.run()
 if "--kbd-idle" in sys.argv:  # run by swayidle; must not start the GUI

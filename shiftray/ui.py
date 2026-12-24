@@ -2,6 +2,7 @@
 
 Panel order, sizes, texts and colours follow app/Settings.Designer.cs and app/Settings.cs.
 """
+import json
 import os
 import shutil
 import subprocess
@@ -15,6 +16,7 @@ from . import backend as hw
 from .i18n import tr
 from .log import log, setup as logsetup
 from .extra import ExtraWindow
+from . import cli
 from . import hotkeys
 from . import modes
 from . import shortcuts
@@ -1836,6 +1838,7 @@ def main():
         sys.exit(0)
     QtNetwork.QLocalServer.removeServer(server_name)  # stale socket from a crash
     server = QtNetwork.QLocalServer()
+    server.setSocketOptions(QtNetwork.QLocalServer.UserAccessOption)  # it takes commands (cli.py)
     server.listen(server_name)
 
     tray_ok = QtWidgets.QSystemTrayIcon.isSystemTrayAvailable()
@@ -1843,13 +1846,33 @@ def main():
     if os.path.exists(AUTOSTART):
         window.on_startup(True)  # points at this copy (e.g. an AppImage that was moved)
 
+    def on_command(conn, line):
+        """A command from the terminal (cli.py): answered first, as what follows may open a question."""
+        try:
+            answer, todo = cli.handle(window, json.loads(line))
+        except (ValueError, TypeError, AttributeError) as e:
+            log.warning(f"command not understood: {e!r}")
+            answer, todo = {"error": "command not understood"}, []
+        conn.write(json.dumps(answer).encode() + b"\n")
+        conn.flush()
+        conn.disconnectFromServer()
+        for step in todo:
+            QtCore.QTimer.singleShot(0, window, step)
+
     def on_connection():
         conn = server.nextPendingConnection()
         if conn is None:
             return
 
+        data = bytearray()
+
         def on_data():
-            if bytes(conn.readAll()).startswith(b"show"):
+            data.extend(bytes(conn.readAll()))
+            if data.startswith(b"{"):
+                if data.endswith(b"\n"):
+                    on_command(conn, bytes(data))
+                return
+            if data.startswith(b"show"):
                 window.show()
                 window.raise_()
                 window.activateWindow()

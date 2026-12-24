@@ -103,6 +103,7 @@
 **Keys and system**
 - Actions for Fn+F4, the Armoury key and other laptop keys, plus any keyboard shortcut
 - MangoHud toggle, clamshell mode, run on startup
+- Terminal commands for scripts and shortcuts: `shiftray --mode turbo`, `--gpu eco`, `--limit 80`, `--status`
 - Diagnostics in one click, and a problem report that opens a GitHub issue already filled in
 - BIOS for your model (the ASUS source G-Helper uses), kernel, NVIDIA driver, asusctl,
   Cardwire and firmware updates in one window

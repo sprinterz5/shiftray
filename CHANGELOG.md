@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+- **Commands for the terminal, scripts and shortcuts**: `shiftray --mode turbo`, `--gpu eco`, `--limit 80`,
+  `--status` (`shiftray --help`). The running app carries them out, as if its buttons were pressed.
+- Fans and Power → Advanced no longer says that the NVIDIA driver has no clock offsets on Wayland: it does.
+
 ## 0.15.2
 - The window started in the tray opened too low and squeezed its buttons; its height now always follows
   what it shows.
