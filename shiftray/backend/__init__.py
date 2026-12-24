@@ -111,6 +111,12 @@ from .screen import (  # noqa: F401
     get_overdrive,
     set_overdrive,
 )
+from .colors import (  # noqa: F401
+    asus_profile_zip,
+    color_mode,
+    color_modes,
+    set_color_mode,
+)
 from .battery import (  # noqa: F401
     one_shot_full_charge,
     _battery,

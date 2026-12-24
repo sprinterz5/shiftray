@@ -533,5 +533,14 @@
  "NVIDIA GPU can sleep": "NVIDIA 显卡可以休眠",
  "The sound driver is told never to sleep (power_save=0, a common tip against clicks in headphones). That keeps the NVIDIA GPU's HDMI audio on, and the whole GPU with it, in Eco too: more battery used, more heat. Lets sound chips sleep again. If headphones click afterwards, undo it in System changes.": "声卡驱动被禁止休眠（power_save=0，常见的消除耳机爆音的办法）。这会让 NVIDIA 显卡的 HDMI 音频一直开启，整块显卡也随之无法休眠，Eco 模式下也一样：更耗电、更热。此项让声音芯片重新可以休眠。如果之后耳机出现爆音，可在“系统更改”中撤销。",
  "Sound chips may sleep (NVIDIA GPU)": "声音芯片可以休眠（NVIDIA 显卡）",
- "A modprobe file lets the sound driver sleep again, so the NVIDIA GPU's HDMI audio no longer keeps the GPU on. Your own sound settings stay in their files. Undo removes it; then the GPU stays awake again.": "一个 modprobe 文件让声卡驱动重新可以休眠，HDMI 音频不再使 NVIDIA 显卡保持开启。你自己的声音设置仍保留在原文件中。撤销会删除该文件，之后显卡又会保持唤醒。"
+ "A modprobe file lets the sound driver sleep again, so the NVIDIA GPU's HDMI audio no longer keeps the GPU on. Your own sound settings stay in their files. Undo removes it; then the GPU stays awake again.": "一个 modprobe 文件让声卡驱动重新可以休眠，HDMI 音频不再使 NVIDIA 显卡保持开启。你自己的声音设置仍保留在原文件中。撤销会删除该文件，之后显卡又会保持唤醒。",
+ "Default": "默认",
+ "Accurate (ASUS)": "准确（ASUS）",
+ "Vivid": "鲜艳",
+ "Warm": "暖色",
+ "Screen colors": "屏幕颜色",
+ "The laptop's own screen only. Accurate uses ASUS's calibration for this panel, downloaded from ASUS when first chosen. Vivid adds color, Warm takes away blue. Default brings back what KDE had.": "仅用于笔记本自带的屏幕。“准确”使用 ASUS 为此面板提供的校准文件，首次选择时从 ASUS 下载。“鲜艳”增强色彩，“暖色”减少蓝光。“默认”恢复 KDE 原来的设置。",
+ "HDR is on, and these colors work without it. Turn HDR off in KDE's display settings first.": "HDR 已开启，而这些颜色需要在 HDR 关闭时使用。请先在 KDE 显示设置中关闭 HDR。",
+ "ASUS has no profile for this laptop's panel.": "ASUS 没有适用于此笔记本面板的配置文件。",
+ "The profile from ASUS arrived damaged. Try again later.": "从 ASUS 下载的配置文件已损坏。请稍后再试。"
 }

@@ -533,5 +533,14 @@
  "NVIDIA GPU can sleep": "Видеокарта NVIDIA может засыпать",
  "The sound driver is told never to sleep (power_save=0, a common tip against clicks in headphones). That keeps the NVIDIA GPU's HDMI audio on, and the whole GPU with it, in Eco too: more battery used, more heat. Lets sound chips sleep again. If headphones click afterwards, undo it in System changes.": "Драйверу звука запрещено засыпать (power_save=0, частый совет от щелчков в наушниках). Из-за этого HDMI-звук видеокарты NVIDIA не выключается, а с ним и вся карта, даже в Eco: больше расход батареи и нагрев. Снова разрешает звуковым чипам засыпать. Если потом наушники начнут щёлкать, отмените это в разделе «Системные изменения».",
  "Sound chips may sleep (NVIDIA GPU)": "Звуковые чипы могут засыпать (видеокарта NVIDIA)",
- "A modprobe file lets the sound driver sleep again, so the NVIDIA GPU's HDMI audio no longer keeps the GPU on. Your own sound settings stay in their files. Undo removes it; then the GPU stays awake again.": "Файл modprobe снова разрешает драйверу звука засыпать, и HDMI-звук больше не держит видеокарту NVIDIA включённой. Ваши настройки звука остаются в своих файлах. Отмена удаляет файл, и карта снова не будет засыпать."
+ "A modprobe file lets the sound driver sleep again, so the NVIDIA GPU's HDMI audio no longer keeps the GPU on. Your own sound settings stay in their files. Undo removes it; then the GPU stays awake again.": "Файл modprobe снова разрешает драйверу звука засыпать, и HDMI-звук больше не держит видеокарту NVIDIA включённой. Ваши настройки звука остаются в своих файлах. Отмена удаляет файл, и карта снова не будет засыпать.",
+ "Default": "Обычные",
+ "Accurate (ASUS)": "Точные (ASUS)",
+ "Vivid": "Насыщенные",
+ "Warm": "Тёплые",
+ "Screen colors": "Цвета экрана",
+ "The laptop's own screen only. Accurate uses ASUS's calibration for this panel, downloaded from ASUS when first chosen. Vivid adds color, Warm takes away blue. Default brings back what KDE had.": "Только для экрана самого ноутбука. «Точные» используют калибровку ASUS для этой матрицы, она скачивается с сервера ASUS при первом выборе. «Насыщенные» делают цвета ярче, «Тёплые» убирают синий. «Обычные» возвращают то, что было в KDE.",
+ "HDR is on, and these colors work without it. Turn HDR off in KDE's display settings first.": "Включён HDR, а эти цвета работают без него. Сначала выключите HDR в настройках экрана KDE.",
+ "ASUS has no profile for this laptop's panel.": "У ASUS нет профиля для матрицы этого ноутбука.",
+ "The profile from ASUS arrived damaged. Try again later.": "Профиль от ASUS скачался повреждённым. Попробуйте позже."
 }

@@ -533,5 +533,14 @@
  "NVIDIA GPU can sleep": "Karta NVIDIA może zasypiać",
  "The sound driver is told never to sleep (power_save=0, a common tip against clicks in headphones). That keeps the NVIDIA GPU's HDMI audio on, and the whole GPU with it, in Eco too: more battery used, more heat. Lets sound chips sleep again. If headphones click afterwards, undo it in System changes.": "Sterownik dźwięku ma zakaz usypiania (power_save=0, częsta rada na trzaski w słuchawkach). Przez to dźwięk HDMI karty NVIDIA pozostaje włączony, a z nim cała karta, także w Eco: większe zużycie baterii i więcej ciepła. Pozwala układom dźwiękowym znów zasypiać. Jeśli potem słuchawki trzeszczą, cofnij to w Zmianach w systemie.",
  "Sound chips may sleep (NVIDIA GPU)": "Układy dźwiękowe mogą zasypiać (karta NVIDIA)",
- "A modprobe file lets the sound driver sleep again, so the NVIDIA GPU's HDMI audio no longer keeps the GPU on. Your own sound settings stay in their files. Undo removes it; then the GPU stays awake again.": "Plik modprobe pozwala sterownikowi dźwięku znów zasypiać, więc dźwięk HDMI nie utrzymuje już włączonej karty NVIDIA. Twoje ustawienia dźwięku zostają w swoich plikach. Cofnięcie usuwa plik; wtedy karta znów nie zasypia."
+ "A modprobe file lets the sound driver sleep again, so the NVIDIA GPU's HDMI audio no longer keeps the GPU on. Your own sound settings stay in their files. Undo removes it; then the GPU stays awake again.": "Plik modprobe pozwala sterownikowi dźwięku znów zasypiać, więc dźwięk HDMI nie utrzymuje już włączonej karty NVIDIA. Twoje ustawienia dźwięku zostają w swoich plikach. Cofnięcie usuwa plik; wtedy karta znów nie zasypia.",
+ "Default": "Domyślne",
+ "Accurate (ASUS)": "Dokładne (ASUS)",
+ "Vivid": "Żywe",
+ "Warm": "Ciepłe",
+ "Screen colors": "Kolory ekranu",
+ "The laptop's own screen only. Accurate uses ASUS's calibration for this panel, downloaded from ASUS when first chosen. Vivid adds color, Warm takes away blue. Default brings back what KDE had.": "Tylko dla ekranu samego laptopa. „Dokładne” używają kalibracji ASUS dla tej matrycy, pobieranej z serwera ASUS przy pierwszym wyborze. „Żywe” wzmacniają kolory, „Ciepłe” zmniejszają ilość niebieskiego. „Domyślne” przywracają to, co było w KDE.",
+ "HDR is on, and these colors work without it. Turn HDR off in KDE's display settings first.": "HDR jest włączony, a te kolory działają bez niego. Najpierw wyłącz HDR w ustawieniach ekranu KDE.",
+ "ASUS has no profile for this laptop's panel.": "ASUS nie ma profilu dla matrycy tego laptopa.",
+ "The profile from ASUS arrived damaged. Try again later.": "Profil z ASUS dotarł uszkodzony. Spróbuj później."
 }

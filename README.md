@@ -92,6 +92,7 @@
 
 **Screen, keyboard, battery**
 - 60 Hz, max Hz or automatic by power source, panel overdrive
+- Screen colors (KDE on Wayland): ASUS's calibration for your panel, vivid or warm
 - Aura effects, colour, speed, brightness, backlight timeout, lighting on boot and sleep
 - Charge limit (only the values the firmware keeps, on models that take just 60 / 80 / 100),
   one-time charge to 100%, battery health, time left or time to the limit

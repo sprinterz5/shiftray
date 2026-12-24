@@ -533,5 +533,14 @@
  "NVIDIA GPU can sleep": "NVIDIA-GPU kann schlafen",
  "The sound driver is told never to sleep (power_save=0, a common tip against clicks in headphones). That keeps the NVIDIA GPU's HDMI audio on, and the whole GPU with it, in Eco too: more battery used, more heat. Lets sound chips sleep again. If headphones click afterwards, undo it in System changes.": "Dem Soundtreiber ist das Schlafen verboten (power_save=0, ein häufiger Tipp gegen Knacken im Kopfhörer). Dadurch bleibt das HDMI-Audio der NVIDIA-GPU an und mit ihm die ganze GPU, auch in Eco: mehr Akkuverbrauch, mehr Wärme. Erlaubt Soundchips wieder zu schlafen. Falls Kopfhörer danach knacken, unter Systemänderungen rückgängig machen.",
  "Sound chips may sleep (NVIDIA GPU)": "Soundchips dürfen schlafen (NVIDIA-GPU)",
- "A modprobe file lets the sound driver sleep again, so the NVIDIA GPU's HDMI audio no longer keeps the GPU on. Your own sound settings stay in their files. Undo removes it; then the GPU stays awake again.": "Eine modprobe-Datei lässt den Soundtreiber wieder schlafen, sodass das HDMI-Audio die NVIDIA-GPU nicht mehr wach hält. Eigene Sound-Einstellungen bleiben in ihren Dateien. Rückgängig entfernt sie; dann bleibt die GPU wieder wach."
+ "A modprobe file lets the sound driver sleep again, so the NVIDIA GPU's HDMI audio no longer keeps the GPU on. Your own sound settings stay in their files. Undo removes it; then the GPU stays awake again.": "Eine modprobe-Datei lässt den Soundtreiber wieder schlafen, sodass das HDMI-Audio die NVIDIA-GPU nicht mehr wach hält. Eigene Sound-Einstellungen bleiben in ihren Dateien. Rückgängig entfernt sie; dann bleibt die GPU wieder wach.",
+ "Default": "Standard",
+ "Accurate (ASUS)": "Genau (ASUS)",
+ "Vivid": "Kräftig",
+ "Warm": "Warm",
+ "Screen colors": "Bildschirmfarben",
+ "The laptop's own screen only. Accurate uses ASUS's calibration for this panel, downloaded from ASUS when first chosen. Vivid adds color, Warm takes away blue. Default brings back what KDE had.": "Nur für den eigenen Bildschirm des Laptops. „Genau“ nutzt die ASUS-Kalibrierung für dieses Panel, die bei der ersten Auswahl von ASUS geladen wird. „Kräftig“ verstärkt die Farben, „Warm“ nimmt Blau weg. „Standard“ stellt wieder her, was in KDE eingestellt war.",
+ "HDR is on, and these colors work without it. Turn HDR off in KDE's display settings first.": "HDR ist an, und diese Farben funktionieren nur ohne HDR. Schalten Sie HDR zuerst in den KDE-Anzeigeeinstellungen aus.",
+ "ASUS has no profile for this laptop's panel.": "ASUS hat kein Profil für das Panel dieses Laptops.",
+ "The profile from ASUS arrived damaged. Try again later.": "Das Profil von ASUS kam beschädigt an. Versuchen Sie es später erneut."
 }
