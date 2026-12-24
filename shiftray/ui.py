@@ -196,6 +196,7 @@ class MainWindow(KeysMixin, UpdateMixin, IdleMixin, GamesMixin, SituationsMixin,
         self.setup = None
         self.version = VERSION
         self.mode_busy = False
+        self.mode_jobs, self.mode_running = [], False  # change_mode
         self.last_profile = None
         self.full_hover = False
 
@@ -875,9 +876,7 @@ class MainWindow(KeysMixin, UpdateMixin, IdleMixin, GamesMixin, SituationsMixin,
         custom = modes.active(self.cfg)
         if custom and profile != custom["base"] and not self.mode_busy:
             # profile changed outside (Fn+F5, asusd on charger change): the custom mode ended
-            self.mode_busy = True
-            self.bg(lambda: (modes.deactivate(self.cfg), self.save()),
-                    then=lambda _: (setattr(self, "mode_busy", False), self.modes_changed()))
+            self.change_mode(lambda: (modes.deactivate(self.cfg), self.save(), (True, ""))[-1], click=False)
             custom = None
         for key, b in self.mode_buttons.items():
             b.set_activated(key == profile and not custom)
@@ -1195,26 +1194,47 @@ class MainWindow(KeysMixin, UpdateMixin, IdleMixin, GamesMixin, SituationsMixin,
         if notify:
             self.toast_mode(key)
         if modes.get(self.cfg, key):
-            self.mode_busy = True
-
             def job():
                 result = modes.activate(self.cfg, key)
                 self.save()
                 return result
-            self.bg(job, then=self.mode_done)
+            self.change_mode(job)
             return
         for k, b in self.mode_buttons.items():
             b.set_activated(k == key)
-        self.mode_busy = True
 
         def job():
             if modes.active(self.cfg):
                 modes.deactivate(self.cfg)
                 self.save()
             return hw.set_profile(key)
-        self.bg(job, then=self.mode_done)
+        self.change_mode(job)
+
+    def change_mode(self, job, click=True):
+        """One mode change at a time and in order, or quick clicks could end in the wrong mode.
+        click: only the last one waiting counts; the others (a charger change) always run."""
+        self.mode_busy = True
+        self.mode_jobs = [j for j in self.mode_jobs if not j[1]] + [(job, click)]
+        if not self.mode_running:
+            self.next_mode_change()
+
+    def next_mode_change(self):
+        self.mode_running = True
+        job, _click = self.mode_jobs.pop(0)
+
+        def safe():
+            try:
+                return job()
+            except Exception as err:  # must not hold up the next ones
+                log.exception("mode change failed")
+                return False, str(err)
+        self.bg(safe, then=self.mode_done)
 
     def mode_done(self, result):
+        self.mode_running = False
+        if self.mode_jobs:
+            self.next_mode_change()
+            return
         self.mode_busy = False
         self.last_profile = hw.get_profile()
         self.report(result, tr("Mode"))
@@ -1269,7 +1289,6 @@ class MainWindow(KeysMixin, UpdateMixin, IdleMixin, GamesMixin, SituationsMixin,
             return
         self.game_set = None
         target = self.cfg.get("mode_ac" if ac else "mode_bat")
-        self.mode_busy = True
 
         def job():
             current = modes.active(self.cfg)
@@ -1287,7 +1306,7 @@ class MainWindow(KeysMixin, UpdateMixin, IdleMixin, GamesMixin, SituationsMixin,
                 modes.restore_pending(self.cfg)
             self.save()
             return True, ""
-        self.bg(job, then=self.mode_done)
+        self.change_mode(job, click=False)
 
     def toast_mode(self, key):
         base = modes.base_of(self.cfg, key)

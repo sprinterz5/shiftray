@@ -148,8 +148,6 @@ def handle(win, request):
         if not key:
             names = ["silent", "balanced", "turbo"] + [m["name"] for m in win.cfg.get("custom_modes", [])]
             return {"error": f"unknown mode: {request['mode']} ({', '.join(names)})"}, []
-        if win.mode_busy:
-            return {"error": "the mode is being changed already"}, []
         todo.append(lambda: win.on_profile(key))
     if "gpu" in request:
         gpu = GPUS.get(str(request["gpu"]).lower())
