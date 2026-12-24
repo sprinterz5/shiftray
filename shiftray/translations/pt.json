@@ -68,7 +68,7 @@
  "Power Limits": "Limites de potência",
  "Apply Power Limits": "Aplicar limites de potência",
  "How eagerly the CPU clocks up in this mode (energy performance preference).\nCustom modes share it with their base mode.": "Com que empenho a CPU aumenta o clock neste modo (preferência de desempenho energético).\nModos personalizados compartilham com o modo base.",
- "CPU / iGPU undervolting (Curve Optimizer) needs the ryzen_smu kernel module and is not available in Shiftray yet.\n\nGPU clock offsets are not exposed by the NVIDIA driver on Wayland.": "Undervolting de CPU / iGPU (Curve Optimizer) precisa do módulo de kernel ryzen_smu e ainda não está disponível no Shiftray.\n\nO driver NVIDIA não expõe offsets de clock da GPU no Wayland.",
+ "CPU / iGPU undervolting (Curve Optimizer) needs the ryzen_smu kernel module and is not available in Shiftray yet.": "Undervolting de CPU / iGPU (Curve Optimizer) precisa do módulo de kernel ryzen_smu e ainda não está disponível no Shiftray.",
  "BIOS Fan Curves": "Curvas de ventoinha da BIOS",
  "CPU Fan Profile, RPM/°C": "Perfil da ventoinha da CPU, RPM/°C",
  "GPU Fan Profile, RPM/°C": "Perfil da ventoinha da GPU, RPM/°C",

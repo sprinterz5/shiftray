@@ -68,7 +68,7 @@
  "Power Limits": "Лимиты мощности",
  "Apply Power Limits": "Применить лимиты мощности",
  "How eagerly the CPU clocks up in this mode (energy performance preference).\nCustom modes share it with their base mode.": "Насколько охотно процессор повышает частоту в этом режиме (energy performance preference).\nСвои режимы используют настройку своего базового режима.",
- "CPU / iGPU undervolting (Curve Optimizer) needs the ryzen_smu kernel module and is not available in Shiftray yet.\n\nGPU clock offsets are not exposed by the NVIDIA driver on Wayland.": "Андервольтинг процессора и встроенной графики (Curve Optimizer) требует модуль ядра ryzen_smu и пока недоступен в Shiftray.\n\nСмещение частот видеокарты драйвер NVIDIA на Wayland не даёт.",
+ "CPU / iGPU undervolting (Curve Optimizer) needs the ryzen_smu kernel module and is not available in Shiftray yet.": "Андервольтинг процессора и встроенной графики (Curve Optimizer) требует модуль ядра ryzen_smu и пока недоступен в Shiftray.",
  "BIOS Fan Curves": "Кривые вентиляторов BIOS",
  "CPU Fan Profile, RPM/°C": "Вентилятор CPU, об/мин / °C",
  "GPU Fan Profile, RPM/°C": "Вентилятор GPU, об/мин / °C",

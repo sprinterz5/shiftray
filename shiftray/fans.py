@@ -587,8 +587,7 @@ class FansWindow(QtWidgets.QWidget):
         vl.addSpacing(8)
         vl.addWidget(Title("cpu", tr("Undervolting")))
         note = QtWidgets.QLabel(tr("CPU / iGPU undervolting (Curve Optimizer) needs the ryzen_smu kernel "
-                                "module and is not available in Shiftray yet.\n\n"
-                                "GPU clock offsets are not exposed by the NVIDIA driver on Wayland."))
+                                "module and is not available in Shiftray yet."))
         note.setObjectName("tip")
         note.setWordWrap(True)
         note.setContentsMargins(5, 4, 5, 0)

@@ -68,7 +68,7 @@
  "Power Limits": "功耗限制",
  "Apply Power Limits": "应用功耗限制",
  "How eagerly the CPU clocks up in this mode (energy performance preference).\nCustom modes share it with their base mode.": "此模式下 CPU 提升频率的积极程度（能耗性能偏好）。\n自定义模式与其基础模式共用此设置。",
- "CPU / iGPU undervolting (Curve Optimizer) needs the ryzen_smu kernel module and is not available in Shiftray yet.\n\nGPU clock offsets are not exposed by the NVIDIA driver on Wayland.": "CPU / iGPU 降压（Curve Optimizer）需要 ryzen_smu 内核模块，Shiftray 暂不支持。\n\nNVIDIA 驱动在 Wayland 上不提供 GPU 频率偏移。",
+ "CPU / iGPU undervolting (Curve Optimizer) needs the ryzen_smu kernel module and is not available in Shiftray yet.": "CPU / iGPU 降压（Curve Optimizer）需要 ryzen_smu 内核模块，Shiftray 暂不支持。",
  "BIOS Fan Curves": "BIOS 风扇曲线",
  "CPU Fan Profile, RPM/°C": "CPU 风扇配置，RPM/°C",
  "GPU Fan Profile, RPM/°C": "GPU 风扇配置，RPM/°C",
