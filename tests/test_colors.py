@@ -30,17 +30,23 @@ def tags(data):
 
 class Profiles(unittest.TestCase):
     def test_header_and_tags(self):
-        data = colors.make_profile("Shiftray warm", gains=colors.WARM)
+        data = colors.make_profile("Shiftray vivid", colors.LOOKS["vivid"])
         self.assertEqual(struct.unpack(">I", data[:4])[0], len(data))
         self.assertEqual((data[12:24], data[36:40]), (b"mntrRGB XYZ ", b"acsp"))
         self.assertIn(b"vcgt", tags(data))
-        self.assertNotIn(b"vcgt", tags(colors.make_profile("x")))
 
     def test_vivid_keeps_white(self):
-        found = tags(colors.make_profile("x", colors.VIVID))
+        found = tags(colors.make_profile("x", colors.LOOKS["vivid"]))
         total = [sum(struct.unpack(">3i", found[t][8:20])[i] for t in (b"rXYZ", b"gXYZ", b"bXYZ")) / 65536 for i in range(3)]
         for got, want in zip(total, colors.D50):
             self.assertAlmostEqual(got, want, places=3)
+
+    def test_curves(self):
+        for name, look in colors.LOOKS.items():
+            points = [look.curve(i / 255) for i in range(256)]
+            self.assertEqual((points[0], round(points[-1], 6)), (0, 1), name)
+            self.assertEqual(points, sorted(points), name)  # KWin refuses curves that turn back
+        self.assertGreater(colors.LOOKS["fps"].curve(0.1), 0.15)
 
     def test_pick(self):
         names = ["ConfigInstaller.xml", f"M_10DE_{PANEL}.icm", f"M_1002_{PANEL}.icm", "M_1002_FFFF0000.icm"]
@@ -74,11 +80,16 @@ class Kwin(unittest.TestCase):
         ok, _, before = colors.set_color_mode("vivid")
         self.assertTrue(ok)
         self.assertEqual(colors.color_mode(), "vivid")
-        ok, _, before = colors.set_color_mode("warm", before)
+        ok, _, before = colors.set_color_mode("eyecare", before)
         self.assertEqual(before, {"path": "/home/me/my.panel.icc", "source": "ICC"})
         ok, _, before = colors.set_color_mode("default", before)
         self.assertEqual((ok, before), (True, None))
         self.assertEqual((self.state["path"], self.state["source"]), ("/home/me/my.panel.icc", "ICC"))
+
+    def test_file_of_an_older_version_is_not_the_users(self):
+        self.state.update(path=os.path.join(self.dir, "warm-1.icm"), source="ICC")
+        old = {"path": "", "source": "sRGB"}
+        self.assertEqual(colors.set_color_mode("vivid", old), (True, "", old))
 
     def test_hdr_is_left_alone(self):
         self.state["hdr"] = "enabled"
@@ -98,13 +109,13 @@ class Kwin(unittest.TestCase):
             return colors.set_color_mode("accurate")
 
     def test_accurate(self):
-        self.assertTrue(self.accurate({f"M_1002_{PANEL}.icm": colors.make_profile("x")})[0])
+        self.assertTrue(self.accurate({f"M_1002_{PANEL}.icm": colors.make_profile("x", colors.Look())})[0])
         self.assertEqual(colors.color_mode(), "accurate")
 
     def test_accurate_refuses(self):
-        good = {f"M_1002_{PANEL}.icm": colors.make_profile("x")}
+        good = {f"M_1002_{PANEL}.icm": colors.make_profile("x", colors.Look())}
         self.assertEqual(self.accurate(good, md5="0" * 32)[1], "damaged")
-        self.assertEqual(self.accurate({"M_1002_FFFF0000.icm": colors.make_profile("x")})[1], "none")
+        self.assertEqual(self.accurate({"M_1002_FFFF0000.icm": colors.make_profile("x", colors.Look())})[1], "none")
         self.assertEqual((self.calls, os.listdir(self.dir)), ([], []))
 
 

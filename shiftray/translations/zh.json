@@ -537,10 +537,13 @@
  "Default": "默认",
  "Accurate (ASUS)": "准确（ASUS）",
  "Vivid": "鲜艳",
- "Warm": "暖色",
  "Screen colors": "屏幕颜色",
- "The laptop's own screen only. Accurate uses ASUS's calibration for this panel, downloaded from ASUS when first chosen. Vivid adds color, Warm takes away blue. Default brings back what KDE had.": "仅用于笔记本自带的屏幕。“准确”使用 ASUS 为此面板提供的校准文件，首次选择时从 ASUS 下载。“鲜艳”增强色彩，“暖色”减少蓝光。“默认”恢复 KDE 原来的设置。",
  "HDR is on, and these colors work without it. Turn HDR off in KDE's display settings first.": "HDR 已开启，而这些颜色需要在 HDR 关闭时使用。请先在 KDE 显示设置中关闭 HDR。",
  "ASUS has no profile for this laptop's panel.": "ASUS 没有适用于此笔记本面板的配置文件。",
- "The profile from ASUS arrived damaged. Try again later.": "从 ASUS 下载的配置文件已损坏。请稍后再试。"
+ "The profile from ASUS arrived damaged. Try again later.": "从 ASUS 下载的配置文件已损坏。请稍后再试。",
+ "Racing": "竞速",
+ "Scenery": "风景",
+ "Cinema": "影院",
+ "Eyecare": "护眼",
+ "The laptop's own screen only. Accurate uses ASUS's calibration for this panel, downloaded from ASUS when first chosen. The other modes follow ASUS's descriptions of its GameVisual modes: close to them, not exact copies. Default brings back what KDE had.": "仅用于笔记本自带的屏幕。“准确”使用 ASUS 为此面板提供的校准文件，首次选择时从 ASUS 下载。其他模式根据 ASUS 对 GameVisual 模式的说明制作：效果相近，但并非完全相同。“默认”恢复 KDE 原来的设置。"
 }

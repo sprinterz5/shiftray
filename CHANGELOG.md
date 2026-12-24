@@ -1,11 +1,12 @@
 # Changelog
 
 ## Unreleased
-- **Screen colors** in Extra → Other (issue #3; KDE on Wayland): Default, Accurate, Vivid and Warm for the
-  laptop's own screen. Accurate is ASUS's calibration for the model and panel, the file G-Helper uses,
-  downloaded from ASUS only when it is chosen and checked against its MD5. Vivid and Warm are made
-  by the app. ASUS's GameVisual modes themselves (Racing, Cinema, ...) come from a closed Windows
-  program and can't be copied. Default brings back the profile KDE had.
+- **Screen colors** in Extra → Other (issue #3; KDE on Wayland), for the laptop's own screen: Default,
+  Accurate, Racing, Scenery, RTS/RPG, FPS, Cinema, Vivid and Eyecare. Accurate is ASUS's calibration
+  for the model and panel, the file G-Helper uses, downloaded from ASUS only when it is chosen and
+  checked against its MD5. The others are made by the app after ASUS's descriptions of its GameVisual
+  modes; the originals come from a closed Windows program, so these are close, not exact copies.
+  Default brings back the profile KDE had.
 
 ## 0.14.0
 - **Music keyboard effect**, turned on in Extra → Laptop Backlight (off by default): the keyboard

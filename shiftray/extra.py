@@ -777,7 +777,9 @@ class ExtraWindow(QtWidgets.QWidget):
 
     def build_colors(self, ol):
         """Screen colors: only where KWin can load a profile for the laptop panel."""
-        labels = {"default": tr("Default"), "accurate": tr("Accurate (ASUS)"), "vivid": tr("Vivid"), "warm": tr("Warm")}
+        labels = {"default": tr("Default"), "accurate": tr("Accurate (ASUS)"), "racing": tr("Racing"),
+                  "scenery": tr("Scenery"), "rts": "RTS/RPG", "fps": "FPS", "cinema": tr("Cinema"), "vivid": tr("Vivid"),
+                  "eyecare": tr("Eyecare")}
         modes = hw.color_modes()
         if not modes:
             return
@@ -793,7 +795,8 @@ class ExtraWindow(QtWidgets.QWidget):
             self.colors.addItem(labels[mode], mode)
         self.colors.setToolTip(tr(
             "The laptop's own screen only. Accurate uses ASUS's calibration for this panel, downloaded from "
-            "ASUS when first chosen. Vivid adds color, Warm takes away blue. Default brings back what KDE had."))
+            "ASUS when first chosen. The other modes follow ASUS's descriptions of its GameVisual modes: close "
+            "to them, not exact copies. Default brings back what KDE had."))
         self.colors.activated.connect(self.on_colors)
         row.addWidget(self.colors)
         ol.addWidget(self.colors_row)

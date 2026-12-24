@@ -537,10 +537,13 @@
  "Default": "Standard",
  "Accurate (ASUS)": "Genau (ASUS)",
  "Vivid": "Kräftig",
- "Warm": "Warm",
  "Screen colors": "Bildschirmfarben",
- "The laptop's own screen only. Accurate uses ASUS's calibration for this panel, downloaded from ASUS when first chosen. Vivid adds color, Warm takes away blue. Default brings back what KDE had.": "Nur für den eigenen Bildschirm des Laptops. „Genau“ nutzt die ASUS-Kalibrierung für dieses Panel, die bei der ersten Auswahl von ASUS geladen wird. „Kräftig“ verstärkt die Farben, „Warm“ nimmt Blau weg. „Standard“ stellt wieder her, was in KDE eingestellt war.",
  "HDR is on, and these colors work without it. Turn HDR off in KDE's display settings first.": "HDR ist an, und diese Farben funktionieren nur ohne HDR. Schalten Sie HDR zuerst in den KDE-Anzeigeeinstellungen aus.",
  "ASUS has no profile for this laptop's panel.": "ASUS hat kein Profil für das Panel dieses Laptops.",
- "The profile from ASUS arrived damaged. Try again later.": "Das Profil von ASUS kam beschädigt an. Versuchen Sie es später erneut."
+ "The profile from ASUS arrived damaged. Try again later.": "Das Profil von ASUS kam beschädigt an. Versuchen Sie es später erneut.",
+ "Racing": "Rennen",
+ "Scenery": "Landschaft",
+ "Cinema": "Kino",
+ "Eyecare": "Augenschonend",
+ "The laptop's own screen only. Accurate uses ASUS's calibration for this panel, downloaded from ASUS when first chosen. The other modes follow ASUS's descriptions of its GameVisual modes: close to them, not exact copies. Default brings back what KDE had.": "Nur für den eigenen Bildschirm des Laptops. „Genau“ nutzt die ASUS-Kalibrierung für dieses Panel, die bei der ersten Auswahl von ASUS geladen wird. Die anderen Modi folgen den Beschreibungen der GameVisual-Modi von ASUS: ähnlich, aber keine exakten Kopien. „Standard“ stellt wieder her, was in KDE eingestellt war."
 }

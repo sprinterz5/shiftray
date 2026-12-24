@@ -537,10 +537,13 @@
  "Default": "Padrão",
  "Accurate (ASUS)": "Preciso (ASUS)",
  "Vivid": "Vívido",
- "Warm": "Quente",
  "Screen colors": "Cores da tela",
- "The laptop's own screen only. Accurate uses ASUS's calibration for this panel, downloaded from ASUS when first chosen. Vivid adds color, Warm takes away blue. Default brings back what KDE had.": "Somente para a tela do próprio notebook. Preciso usa a calibração da ASUS para este painel, baixada da ASUS na primeira escolha. Vívido realça as cores, Quente reduz o azul. Padrão traz de volta o que o KDE tinha.",
  "HDR is on, and these colors work without it. Turn HDR off in KDE's display settings first.": "O HDR está ligado, e estas cores funcionam sem ele. Desligue antes o HDR nas configurações de tela do KDE.",
  "ASUS has no profile for this laptop's panel.": "A ASUS não tem um perfil para o painel deste notebook.",
- "The profile from ASUS arrived damaged. Try again later.": "O perfil da ASUS chegou danificado. Tente mais tarde."
+ "The profile from ASUS arrived damaged. Try again later.": "O perfil da ASUS chegou danificado. Tente mais tarde.",
+ "Racing": "Corrida",
+ "Scenery": "Paisagem",
+ "Cinema": "Cinema",
+ "Eyecare": "Conforto visual",
+ "The laptop's own screen only. Accurate uses ASUS's calibration for this panel, downloaded from ASUS when first chosen. The other modes follow ASUS's descriptions of its GameVisual modes: close to them, not exact copies. Default brings back what KDE had.": "Somente para a tela do próprio notebook. Preciso usa a calibração da ASUS para este painel, baixada da ASUS na primeira escolha. Os outros modos seguem as descrições da ASUS para os modos GameVisual: parecidos, não cópias exatas. Padrão traz de volta o que o KDE tinha."
 }
