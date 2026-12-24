@@ -99,6 +99,7 @@ class SituationsMixin:
             panel.setVisible(not on)
         if not self.gpu_buttons:  # no dGPU
             self.gpu_panel.hide()
+        self.place_colors(on)
         if on:
             self.show_situations()
         QtCore.QTimer.singleShot(0, lambda: self.setFixedHeight(self.root_layout.sizeHint().height()))

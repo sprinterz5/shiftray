@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Screen colors: the list was missing from the main window with Situations turned on.
+
 ## 0.15.0
 - **Screen colors** in the main window's Screen block (issue #3; KDE on Wayland),
   for the laptop's own screen: Default, Accurate, Racing, Scenery, RTS/RPG, FPS, Cinema, Vivid,

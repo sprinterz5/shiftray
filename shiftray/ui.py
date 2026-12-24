@@ -411,7 +411,7 @@ class MainWindow(KeysMixin, UpdateMixin, IdleMixin, GamesMixin, SituationsMixin,
         for b in (self.screen_auto, self.screen_60, self.screen_max):
             b.installEventFilter(self.screen_hover)
         lay.addWidget(holder)
-        self.build_colors(lay)
+        self.build_colors()
         lay.addWidget(self.screen_tip)
         return p
 

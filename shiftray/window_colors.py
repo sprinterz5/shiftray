@@ -26,7 +26,7 @@ def labels():
 
 
 class ColorsMixin:
-    def build_colors(self, lay):
+    def build_colors(self):
         self.colors_row = QtWidgets.QWidget()
         self.colors_modes = hw.color_modes()  # none outside KDE on Wayland
         self.colors_now = None      # as KWin has it; PREVIEW while the editor shows its values
@@ -49,10 +49,18 @@ class ColorsMixin:
         self.colors_edit.setToolTip(tr("Edit this color profile"))
         self.colors_edit.clicked.connect(lambda: self.open_color_editor(self.colors_now))
         row.addWidget(self.colors_edit)
-        lay.addWidget(self.colors_row)
-        self.colors_row.hide()
+        self.colors_row.hide()  # place_colors puts it into the layout
         if self.colors_modes:
             self.bg(hw.color_mode, then=self.colors_found)
+
+    def place_colors(self, situations):
+        """Under the screen buttons, above their tip line; at the end of the tiles with Situations on."""
+        if situations:
+            self.sit_panel.layout().addWidget(self.colors_row)
+        else:
+            lay = self.screen_panel.layout()
+            lay.insertWidget(lay.indexOf(self.screen_tip), self.colors_row)
+        self.colors_row.setVisible(self.colors_now is not None)
 
     def color_profiles(self):
         return self.cfg.setdefault("color_profiles", {})
