@@ -76,6 +76,9 @@
   </provides>
 
   <releases>
+    <release version="0.15.1" date="2026-12-24">
+      <description><p>The list of screen colors is in the main window with Situations turned on too.</p></description>
+    </release>
     <release version="0.15.0" date="2026-12-24">
       <description><p>Screen colors on KDE (Wayland): ASUS's calibration for your panel, the GameVisual modes, and color profiles of your own with a live preview.</p></description>
     </release>

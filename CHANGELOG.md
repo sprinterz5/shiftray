@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.15.1
 - Screen colors: the list was missing from the main window with Situations turned on.
 
 ## 0.15.0
