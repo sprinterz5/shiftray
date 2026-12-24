@@ -795,8 +795,8 @@ class ExtraWindow(QtWidgets.QWidget):
             self.colors.addItem(labels[mode], mode)
         self.colors.setToolTip(tr(
             "The laptop's own screen only. Accurate uses ASUS's calibration for this panel, downloaded from "
-            "ASUS when first chosen. The other modes follow ASUS's descriptions of its GameVisual modes: close "
-            "to them, not exact copies. Default brings back what KDE had."))
+            "ASUS when first chosen. The other modes use the same color curves as ASUS GameVisual. Default "
+            "brings back what KDE had."))
         self.colors.activated.connect(self.on_colors)
         row.addWidget(self.colors)
         ol.addWidget(self.colors_row)

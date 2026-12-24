@@ -1,12 +1,10 @@
 """Color modes of the laptop panel on KDE: an ICC profile given to KWin through kscreen-doctor.
 
-ASUS's GameVisual modes (Racing, Cinema, ...) are made by a closed Windows program and their numbers
-are not published. The modes here follow what ASUS says each one does, so they are close, not equal:
-Vivid boosts saturation; Eyecare takes up to 30% of the blue light; FPS brightens shadows; RTS/RPG has
-lusher colors; Racing is made for visibility; Scenery makes grass greener and skies bluer; Cinema
-cools and saturates. (asus.com "ASUS Splendid", edgeup.asus.com "DisplayWidget Center")
-What ASUS does publish is a calibration profile per model and panel: "accurate", downloaded when it
-is first chosen.
+The modes are ASUS's GameVisual ones. On these laptops they are one curve per color channel, and the
+numbers below give the same curves. Windows puts them on top of the panel's calibration, here they
+are used alone, so a small difference remains.
+"accurate" is that calibration: ASUS publishes a profile per model and panel, downloaded when it is
+first chosen.
 """
 import base64
 import hashlib
@@ -34,26 +32,30 @@ D65 = (0.9505, 1.0, 1.0891)
 SRGB_D50 = ((0.4361, 0.2225, 0.0139), (0.3851, 0.7169, 0.0971), (0.1431, 0.0606, 0.7141))
 
 
+def _vivid(x):
+    """Middle tones up, the darkest fifth untouched."""
+    v = 255 * x
+    return x if v < 50 else (0.00309841 * v * v - 1.015873e-05 * v ** 3 + 0.870476 * v) / 255
+
+
 class Look:
-    """saturation: 1 = unchanged. shadows: below 1 brightens dark parts. contrast: 0..1, an S curve.
-    gains: what is left of red, green and blue."""
+    """What becomes of red, green and blue: gain * curve(x) + offset, all from 0 to 1."""
 
-    def __init__(self, saturation=1.0, shadows=1.0, contrast=0.0, gains=(1, 1, 1)):
-        self.saturation, self.shadows, self.contrast, self.gains = saturation, shadows, contrast, gains
+    def __init__(self, gain=(1, 1, 1), offset=(0, 0, 0), curve=lambda x: x):
+        self.gain, self.offset, self.curve = gain, offset, curve
 
-    def curve(self, x):
-        x = x ** self.shadows
-        return x + self.contrast * (x * x * (3 - 2 * x) - x)
+    def channel(self, i, x):
+        return min(1.0, max(0.0, self.gain[i] * self.curve(x) + self.offset[i]))
 
 
 LOOKS = {
-    "racing": Look(saturation=1.2, shadows=0.88, contrast=0.25),
-    "scenery": Look(saturation=1.45, contrast=0.3, gains=(0.98, 1, 1)),
-    "rts": Look(saturation=1.4, shadows=0.95, contrast=0.2),
-    "fps": Look(saturation=1.1, shadows=0.75),
-    "cinema": Look(saturation=1.3, contrast=0.25, gains=(0.93, 0.97, 1)),
-    "vivid": Look(saturation=1.6, contrast=0.15),
-    "eyecare": Look(gains=(1, 0.95, 0.7 ** (1 / 2.2))),  # 70% of the blue light, through gamma 2.2
+    "racing": Look(offset=(0.06, 0.06, 0.06)),
+    "scenery": Look(offset=(0.10, 0.10, 0.10)),
+    "rts": Look(gain=(0.94, 1, 1), offset=(-0.03, 0, 0)),
+    "fps": Look(offset=(0, 0.04, 0.04)),
+    "cinema": Look(gain=(0.84, 0.84, 0.84), offset=(0.08, 0.08, 0.12)),
+    "vivid": Look(curve=_vivid),
+    "eyecare": Look(gain=(1, 0.876, 0.631)),  # white at x 0.378, y 0.392 (about 4100 K), level 4 of 4
 }
 COLOR_MODES = ("default", "accurate", *LOOKS)
 CURVE_POINTS = 256
@@ -61,9 +63,7 @@ CURVE_POINTS = 256
 
 def make_profile(name, look):
     """A small ICC v2 display profile: sRGB primaries and gamma 2.2, which is what KWin assumes
-    without a profile, so only the look is seen. For more color the panel is said to have less of
-    it than sRGB, and KWin makes up for it; curves and gains are the calibration curves (vcgt)."""
-    less = 1 - 1 / look.saturation
+    without a profile, so only the look is seen; its curves are the calibration curves (vcgt)."""
     s15 = lambda *v: struct.pack(f">{len(v)}i", *(round(x * 65536) for x in v))  # noqa: E731
     xyz = lambda v: b"XYZ \0\0\0\0" + s15(*v)  # noqa: E731
     text = name.encode("ascii") + b"\0"
@@ -74,11 +74,10 @@ def make_profile(name, look):
         b"wtpt": xyz(D65),
         b"rTRC": curve, b"gTRC": curve, b"bTRC": curve,
     }
-    for tag, color in zip((b"rXYZ", b"gXYZ", b"bXYZ"), SRGB_D50):  # each moves towards the gray of its own luminance
-        tags[tag] = xyz([(1 - less) * c + less * color[1] * w for c, w in zip(color, D50)])
-    steps = [look.curve(i / (CURVE_POINTS - 1)) for i in range(CURVE_POINTS)]
+    for tag, color in zip((b"rXYZ", b"gXYZ", b"bXYZ"), SRGB_D50):
+        tags[tag] = xyz(color)
     tags[b"vcgt"] = b"vcgt\0\0\0\0" + struct.pack(">I3H", 0, 3, CURVE_POINTS, 2) + b"".join(
-        struct.pack(">H", round(65535 * min(1, max(0, y * gain)))) for gain in look.gains for y in steps)
+        struct.pack(">H", round(65535 * look.channel(i, x / (CURVE_POINTS - 1)))) for i in range(3) for x in range(CURVE_POINTS))
     table, body, start = b"", b"", 128 + 4 + 12 * len(tags)
     for tag, data in tags.items():
         data += bytes(-len(data) % 4)
@@ -227,7 +226,7 @@ def set_color_mode(mode, before=None):
             if not path:
                 return False, error, before
         else:
-            path = os.path.join(COLOR_DIR, f"{mode}-2.icm")  # a new number when a look changes: KWin keeps the old file
+            path = os.path.join(COLOR_DIR, f"{mode}-3.icm")  # a new number when a look changes: KWin keeps the old file
             _write(path, make_profile(f"Shiftray {mode}", LOOKS[mode]))
         if not ours:
             before = {"path": state["path"], "source": state["source"]}

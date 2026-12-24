@@ -545,5 +545,5 @@
  "Scenery": "风景",
  "Cinema": "影院",
  "Eyecare": "护眼",
- "The laptop's own screen only. Accurate uses ASUS's calibration for this panel, downloaded from ASUS when first chosen. The other modes follow ASUS's descriptions of its GameVisual modes: close to them, not exact copies. Default brings back what KDE had.": "仅用于笔记本自带的屏幕。“准确”使用 ASUS 为此面板提供的校准文件，首次选择时从 ASUS 下载。其他模式根据 ASUS 对 GameVisual 模式的说明制作：效果相近，但并非完全相同。“默认”恢复 KDE 原来的设置。"
+ "The laptop's own screen only. Accurate uses ASUS's calibration for this panel, downloaded from ASUS when first chosen. The other modes use the same color curves as ASUS GameVisual. Default brings back what KDE had.": "仅用于笔记本自带的屏幕。“准确”使用 ASUS 为此面板提供的校准文件，首次选择时从 ASUS 下载。其他模式使用与 ASUS GameVisual 相同的色彩曲线。“默认”恢复 KDE 原来的设置。"
 }

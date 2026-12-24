@@ -35,18 +35,23 @@ class Profiles(unittest.TestCase):
         self.assertEqual((data[12:24], data[36:40]), (b"mntrRGB XYZ ", b"acsp"))
         self.assertIn(b"vcgt", tags(data))
 
-    def test_vivid_keeps_white(self):
+    def test_primaries_add_up_to_white(self):
         found = tags(colors.make_profile("x", colors.LOOKS["vivid"]))
         total = [sum(struct.unpack(">3i", found[t][8:20])[i] for t in (b"rXYZ", b"gXYZ", b"bXYZ")) / 65536 for i in range(3)]
         for got, want in zip(total, colors.D50):
             self.assertAlmostEqual(got, want, places=3)
 
     def test_curves(self):
+        def at(mode, value):
+            return [round(255 * colors.LOOKS[mode].channel(i, value / 255)) for i in range(3)]
         for name, look in colors.LOOKS.items():
-            points = [look.curve(i / 255) for i in range(256)]
-            self.assertEqual((points[0], round(points[-1], 6)), (0, 1), name)
-            self.assertEqual(points, sorted(points), name)  # KWin refuses curves that turn back
-        self.assertGreater(colors.LOOKS["fps"].curve(0.1), 0.15)
+            for i in range(3):
+                points = [look.channel(i, x / 255) for x in range(256)]
+                self.assertEqual(points, sorted(points), name)
+        self.assertEqual((at("vivid", 49), at("vivid", 128), at("vivid", 255)), ([49] * 3, [141] * 3, [255] * 3))
+        self.assertEqual((at("racing", 0), at("racing", 255)), ([15] * 3, [255] * 3))
+        self.assertEqual((at("rts", 0), at("rts", 255)), ([0, 0, 0], [232, 255, 255]))
+        self.assertEqual((at("cinema", 0), at("cinema", 128)), ([20, 20, 31], [128, 128, 138]))
 
     def test_pick(self):
         names = ["ConfigInstaller.xml", f"M_10DE_{PANEL}.icm", f"M_1002_{PANEL}.icm", "M_1002_FFFF0000.icm"]

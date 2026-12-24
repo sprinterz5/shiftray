@@ -545,5 +545,5 @@
  "Scenery": "Paisagem",
  "Cinema": "Cinema",
  "Eyecare": "Conforto visual",
- "The laptop's own screen only. Accurate uses ASUS's calibration for this panel, downloaded from ASUS when first chosen. The other modes follow ASUS's descriptions of its GameVisual modes: close to them, not exact copies. Default brings back what KDE had.": "Somente para a tela do próprio notebook. Preciso usa a calibração da ASUS para este painel, baixada da ASUS na primeira escolha. Os outros modos seguem as descrições da ASUS para os modos GameVisual: parecidos, não cópias exatas. Padrão traz de volta o que o KDE tinha."
+ "The laptop's own screen only. Accurate uses ASUS's calibration for this panel, downloaded from ASUS when first chosen. The other modes use the same color curves as ASUS GameVisual. Default brings back what KDE had.": "Somente para a tela do próprio notebook. Preciso usa a calibração da ASUS para este painel, baixada da ASUS na primeira escolha. Os outros modos usam as mesmas curvas de cor do ASUS GameVisual. Padrão traz de volta o que o KDE tinha."
 }

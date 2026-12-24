@@ -545,5 +545,5 @@
  "Scenery": "Пейзаж",
  "Cinema": "Кино",
  "Eyecare": "Защита зрения",
- "The laptop's own screen only. Accurate uses ASUS's calibration for this panel, downloaded from ASUS when first chosen. The other modes follow ASUS's descriptions of its GameVisual modes: close to them, not exact copies. Default brings back what KDE had.": "Только для экрана самого ноутбука. «Точные» используют калибровку ASUS для этой матрицы, она скачивается с сервера ASUS при первом выборе. Остальные режимы сделаны по описаниям режимов ASUS GameVisual: они близки к ним, но это не точные копии. «Обычные» возвращают то, что было в KDE."
+ "The laptop's own screen only. Accurate uses ASUS's calibration for this panel, downloaded from ASUS when first chosen. The other modes use the same color curves as ASUS GameVisual. Default brings back what KDE had.": "Только для экрана самого ноутбука. «Точные» используют калибровку ASUS для этой матрицы, она скачивается с сервера ASUS при первом выборе. Остальные режимы используют те же цветовые кривые, что и ASUS GameVisual. «Обычные» возвращают то, что было в KDE."
 }
