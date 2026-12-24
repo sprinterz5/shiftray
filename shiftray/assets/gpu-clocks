@@ -1,0 +1,63 @@
+#!/usr/bin/python3 -I
+"""Shiftray: sets the NVIDIA GPU's clock offsets, and nothing else. Installed by Shiftray as
+/usr/local/libexec/shiftray-gpu-clocks; a polkit rule lets one user run it without a password.
+Usage: shiftray-gpu-clocks CORE_MHZ MEMORY_MHZ   (0 0 = the card's own clocks)
+
+The driver takes this only from root. The limits are fixed here, so a caller cannot go past them.
+The memory value is the driver's transfer rate offset, twice the MHz that Windows tools show.
+"""
+import ctypes as C
+import re
+import sys
+
+LIMITS = ((-250, 250), (-1000, 1000))  # core, memory
+GRAPHICS, MEMORY = 0, 2  # nvmlClockType_t
+
+
+class Offset(C.Structure):  # nvmlClockOffset_v1_t
+    _fields_ = [("version", C.c_uint), ("type", C.c_uint), ("pstate", C.c_uint),
+                ("mhz", C.c_int), ("min", C.c_int), ("max", C.c_int)]
+
+
+def offset(kind, mhz=0):
+    return Offset(C.sizeof(Offset) | (1 << 24), kind, 0, mhz, 0, 0)
+
+
+def main(args):
+    if len(args) != 2 or not all(re.fullmatch(r"-?[0-9]{1,4}", a) for a in args):
+        return "usage: shiftray-gpu-clocks CORE_MHZ MEMORY_MHZ"
+    values = [int(a) for a in args]
+    if not all(lo <= v <= hi for v, (lo, hi) in zip(values, LIMITS)):
+        return f"outside the limits {LIMITS}"
+    try:
+        nvml = C.CDLL("libnvidia-ml.so.1")
+        nvml.nvmlErrorString.restype = C.c_char_p
+        put, get = nvml.nvmlDeviceSetClockOffsets, nvml.nvmlDeviceGetClockOffsets
+    except (OSError, AttributeError):
+        return "this NVIDIA driver cannot set clock offsets (555 or newer can)"
+
+    def check(code):
+        if code:
+            raise RuntimeError(nvml.nvmlErrorString(code).decode())
+    device = C.c_void_p()
+    try:
+        check(nvml.nvmlInit_v2())
+        check(nvml.nvmlDeviceGetHandleByIndex_v2(0, C.byref(device)))
+        try:
+            for kind, mhz in zip((GRAPHICS, MEMORY), values):
+                check(put(device, C.byref(offset(kind, mhz))))
+                now = offset(kind)
+                check(get(device, C.byref(now)))
+                if now.mhz != mhz:
+                    raise RuntimeError(f"the driver kept {now.mhz} instead of {mhz}")
+        except RuntimeError:
+            for kind in (GRAPHICS, MEMORY):  # never half of it
+                put(device, C.byref(offset(kind)))
+            raise
+    except RuntimeError as err:
+        return f"NVIDIA driver: {err}"
+    return None
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

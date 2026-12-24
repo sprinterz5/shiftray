@@ -562,5 +562,14 @@
  "Save": "保存",
  "My colors": "我的颜色",
  "The screen shows the changes at once. They stay only after Save.": "更改会立即显示在屏幕上，保存后才会保留。",
- "Delete the color profile \"{name}\"?": "删除颜色配置“{name}”？"
+ "Delete the color profile \"{name}\"?": "删除颜色配置“{name}”？",
+ "The laptop or Shiftray did not close normally while GPU clock offsets were on, so they are off now. If games crash, use smaller ones.": "在启用 GPU 频率偏移时，笔记本或 Shiftray 未正常关闭，因此现已将其关闭。如果游戏崩溃，请使用更小的值。",
+ "Clock offsets": "频率偏移",
+ "GPU clock offsets permission": "GPU 频率偏移权限",
+ "A small root program that can only set the NVIDIA GPU's clock offsets, within fixed limits, and a polkit rule that lets you (not other users) run it without a password. Undo puts the clocks back and removes both.": "一个小型 root 程序，只能在固定范围内设置 NVIDIA GPU 的频率偏移；以及一条 polkit 规则，允许您（而非其他用户）无需密码运行它。撤销会恢复频率并删除这两项。",
+ "Core Clock Offset": "核心频率偏移",
+ "Memory Clock Offset": "显存频率偏移",
+ "Apply Clock Offsets": "应用频率偏移",
+ "Kept for each mode. Zero = the card's own clocks. Too much makes games crash or the laptop hang.": "每个模式单独保存。零 = 显卡自身的频率。数值过大会导致游戏崩溃或笔记本死机。",
+ "Higher clocks give a few more frames, and too high ones make games crash or the laptop hang. Go up in small steps and try a game after each. After a hang they stay off until you turn them on again, and a restart always clears them.\n\nThe NVIDIA driver takes them only from root, so a small program that can do nothing else is installed once (Extra → System changes can undo it). Allow it now? It asks for your password.": "更高的频率可以带来少许帧数提升，过高则会导致游戏崩溃或笔记本死机。请小幅增加，每次都用游戏测试。死机后偏移会保持关闭，直到您重新启用；重启总会将其清除。\n\nNVIDIA 驱动只接受 root 设置的偏移，因此会一次性安装一个只能做这件事的小程序（可在 Extra → System changes 中撤销）。现在允许吗？需要输入您的密码。"
 }

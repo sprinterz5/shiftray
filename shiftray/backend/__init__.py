@@ -191,6 +191,18 @@ from .desktop import (  # noqa: F401
     gnome_tray,
     set_gnome_appindicator,
 )
+from .clocks import (  # noqa: F401
+    CLOCKS_UNDO,
+    CORE_RANGE,
+    HELPER as CLOCKS_HELPER,
+    MEMORY_RANGE,
+    clocks_access_script,
+    clocks_allowed,
+    clocks_history,
+    clocks_possible,
+    mark_clocks,
+    set_clocks,
+)
 from .music import (  # noqa: F401
     KBD_RGB,
     MUSIC_RULE,

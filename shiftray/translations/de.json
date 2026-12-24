@@ -562,5 +562,14 @@
  "Save": "Speichern",
  "My colors": "Meine Farben",
  "The screen shows the changes at once. They stay only after Save.": "Der Bildschirm zeigt die Änderungen sofort. Sie bleiben erst nach dem Speichern.",
- "Delete the color profile \"{name}\"?": "Farbprofil „{name}“ löschen?"
+ "Delete the color profile \"{name}\"?": "Farbprofil „{name}“ löschen?",
+ "The laptop or Shiftray did not close normally while GPU clock offsets were on, so they are off now. If games crash, use smaller ones.": "Der Laptop oder Shiftray wurde nicht normal beendet, während GPU-Taktversätze aktiv waren, daher sind sie jetzt aus. Wenn Spiele abstürzen, nimm kleinere Werte.",
+ "Clock offsets": "Taktversatz",
+ "GPU clock offsets permission": "Berechtigung für GPU-Taktversätze",
+ "A small root program that can only set the NVIDIA GPU's clock offsets, within fixed limits, and a polkit rule that lets you (not other users) run it without a password. Undo puts the clocks back and removes both.": "Ein kleines Root-Programm, das nur die Taktversätze der NVIDIA-GPU in festen Grenzen setzen kann, und eine polkit-Regel, mit der du (nicht andere Benutzer) es ohne Passwort ausführen darfst. Rückgängig setzt die Takte zurück und entfernt beides.",
+ "Core Clock Offset": "Kerntakt-Versatz",
+ "Memory Clock Offset": "Speichertakt-Versatz",
+ "Apply Clock Offsets": "Taktversatz anwenden",
+ "Kept for each mode. Zero = the card's own clocks. Too much makes games crash or the laptop hang.": "Wird für jeden Modus gespeichert. Null = die eigenen Takte der Karte. Zu viel lässt Spiele abstürzen oder den Laptop einfrieren.",
+ "Higher clocks give a few more frames, and too high ones make games crash or the laptop hang. Go up in small steps and try a game after each. After a hang they stay off until you turn them on again, and a restart always clears them.\n\nThe NVIDIA driver takes them only from root, so a small program that can do nothing else is installed once (Extra → System changes can undo it). Allow it now? It asks for your password.": "Höhere Takte bringen ein paar Bilder mehr, zu hohe lassen Spiele abstürzen oder den Laptop einfrieren. Erhöhe in kleinen Schritten und teste jeweils ein Spiel. Nach einem Einfrieren bleiben sie aus, bis du sie wieder einschaltest, und ein Neustart setzt sie immer zurück.\n\nDer NVIDIA-Treiber nimmt sie nur von Root an, daher wird einmalig ein kleines Programm installiert, das sonst nichts kann (Extra → System changes macht es rückgängig). Jetzt erlauben? Dein Passwort wird abgefragt."
 }

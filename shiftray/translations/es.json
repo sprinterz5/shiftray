@@ -562,5 +562,14 @@
  "Save": "Guardar",
  "My colors": "Mis colores",
  "The screen shows the changes at once. They stay only after Save.": "La pantalla muestra los cambios al instante. Solo se conservan al guardar.",
- "Delete the color profile \"{name}\"?": "¿Eliminar el perfil de color «{name}»?"
+ "Delete the color profile \"{name}\"?": "¿Eliminar el perfil de color «{name}»?",
+ "The laptop or Shiftray did not close normally while GPU clock offsets were on, so they are off now. If games crash, use smaller ones.": "El portátil o Shiftray no se cerró con normalidad mientras los ajustes de frecuencia de la GPU estaban activos, así que ahora están desactivados. Si los juegos se cierran, usa valores más pequeños.",
+ "Clock offsets": "Ajuste de frecuencias",
+ "GPU clock offsets permission": "Permiso para ajustar las frecuencias de la GPU",
+ "A small root program that can only set the NVIDIA GPU's clock offsets, within fixed limits, and a polkit rule that lets you (not other users) run it without a password. Undo puts the clocks back and removes both.": "Un pequeño programa de root que solo puede ajustar las frecuencias de la GPU NVIDIA, dentro de límites fijos, y una regla de polkit que te permite a ti (no a otros usuarios) ejecutarlo sin contraseña. Deshacer restaura las frecuencias y elimina ambos.",
+ "Core Clock Offset": "Ajuste de frecuencia del núcleo",
+ "Memory Clock Offset": "Ajuste de frecuencia de memoria",
+ "Apply Clock Offsets": "Aplicar ajuste de frecuencias",
+ "Kept for each mode. Zero = the card's own clocks. Too much makes games crash or the laptop hang.": "Se guarda para cada modo. Cero = las frecuencias propias de la tarjeta. Demasiado hace que los juegos se cierren o el portátil se cuelgue.",
+ "Higher clocks give a few more frames, and too high ones make games crash or the laptop hang. Go up in small steps and try a game after each. After a hang they stay off until you turn them on again, and a restart always clears them.\n\nThe NVIDIA driver takes them only from root, so a small program that can do nothing else is installed once (Extra → System changes can undo it). Allow it now? It asks for your password.": "Unas frecuencias más altas dan algunos fotogramas más, y demasiado altas hacen que los juegos se cierren o el portátil se cuelgue. Sube poco a poco y prueba un juego cada vez. Tras un cuelgue quedan desactivadas hasta que las actives de nuevo, y un reinicio siempre las borra.\n\nEl controlador de NVIDIA solo las acepta de root, así que se instala una vez un pequeño programa que no puede hacer nada más (se puede deshacer en Extra → System changes). ¿Permitirlo ahora? Pedirá tu contraseña."
 }

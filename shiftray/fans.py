@@ -140,6 +140,7 @@ class TrackBar(QtWidgets.QWidget):
     def __init__(self, minimum, maximum, value, tick=5):
         super().__init__()
         self.min, self.max, self.value, self.tick = minimum, maximum, value, tick
+        self.step = 1
         self.dragging = False
         self.setFixedHeight(32)
         self.setAttribute(QtCore.Qt.WA_Hover)
@@ -150,7 +151,7 @@ class TrackBar(QtWidgets.QWidget):
         self.update()
 
     def set_value(self, v, emit=False):
-        v = max(self.min, min(self.max, int(round(v))))
+        v = max(self.min, min(self.max, int(round(v / self.step)) * self.step))
         if v != self.value:
             self.value = v
             self.update()
@@ -214,7 +215,7 @@ class TrackBar(QtWidgets.QWidget):
                  QtCore.Qt.Key_Right: 1, QtCore.Qt.Key_Up: 1}.get(e.key())
         if delta is None:
             return super().keyPressEvent(e)
-        self.set_value(self.value + delta, emit=True)
+        self.set_value(self.value + delta * self.step, emit=True)
 
     def keyReleaseEvent(self, e):
         if e.key() in (QtCore.Qt.Key_Left, QtCore.Qt.Key_Right, QtCore.Qt.Key_Up, QtCore.Qt.Key_Down):
@@ -549,6 +550,24 @@ class FansWindow(QtWidgets.QWidget):
             panel.released.connect(lambda v, n=name: self.on_gpu_value(n, v))
             gl.addWidget(panel)
             self.gpu_sliders[name] = panel
+        self.clocks = {}
+        if hw.dgpu_name() and hw.clocks_possible():
+            for key, caption, (lo, hi) in (("core", tr("Core Clock Offset"), hw.CORE_RANGE),
+                                           ("memory", tr("Memory Clock Offset"), hw.MEMORY_RANGE)):
+                panel = SliderPanel(caption, lo, hi, 0, " MHz", tick=(hi - lo) // 10)
+                panel.track.step = 5
+                panel.released.connect(self.on_clocks)
+                gl.addWidget(panel)
+                self.clocks[key] = panel
+            box = QtWidgets.QWidget()
+            bl = QtWidgets.QVBoxLayout(box)
+            bl.setContentsMargins(7, 7, 7, 7)
+            self.apply_clocks = ApplyCheck(tr("Apply Clock Offsets"))
+            self.apply_clocks.setToolTip(tr("Kept for each mode. Zero = the card's own clocks. "
+                                            "Too much makes games crash or the laptop hang."))
+            self.apply_clocks.clicked.connect(self.on_apply_clocks)
+            bl.addWidget(self.apply_clocks)
+            gl.addWidget(box)
         self.gpu_note = QtWidgets.QLabel("")
         self.gpu_note.setObjectName("tip")
         self.gpu_note.setWordWrap(True)
@@ -723,6 +742,41 @@ class FansWindow(QtWidgets.QWidget):
         self.main.bg(self.read_power, then=self.show_power)
         self.main.bg(hw.get_profile_epp, self.profile, then=self.show_epp)
         self.show_boost()
+        self.show_clocks()
+
+    def show_clocks(self):
+        if not self.clocks:
+            return
+        for panel, value in zip(self.clocks.values(), self.main.clocks_of_mode()):
+            if not panel.track.dragging:
+                panel.track.set_value(value)
+                panel.show_value(panel.track.value)
+        self.apply_clocks.setChecked(bool(self.main.cfg.get("gpu_clocks_on")))
+
+    def on_clocks(self, _value):
+        self.main.keep_clocks(*(panel.track.value for panel in self.clocks.values()))
+
+    def on_apply_clocks(self, on):
+        if not on or hw.clocks_allowed():
+            self.main.set_clocks_on(on)
+            return
+        answer = QtWidgets.QMessageBox.question(self, tr("Clock offsets"), tr(
+            "Higher clocks give a few more frames, and too high ones make games crash or the laptop hang. "
+            "Go up in small steps and try a game after each. After a hang they stay off until you turn them "
+            "on again, and a restart always clears them.\n\n"
+            "The NVIDIA driver takes them only from root, so a small program that can do nothing else is "
+            "installed once (Extra → System changes can undo it). Allow it now? It asks for your password."))
+        if answer != QtWidgets.QMessageBox.Yes:
+            self.apply_clocks.setChecked(False)
+            return
+
+        def allowed(result):
+            if result[0] and hw.clocks_allowed():
+                self.main.set_clocks_on(True)
+            else:
+                self.apply_clocks.setChecked(False)
+                self.main.report(result, tr("Clock offsets"))
+        self.main.bg(hw.run, "pkexec", "sh", "-c", hw.clocks_access_script(), then=allowed)
 
     def show_boost(self):
         """Off keeps the CPU at its base clock: cooler and quieter, slower in games."""

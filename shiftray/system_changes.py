@@ -181,6 +181,11 @@ def changes():
                tr("A udev rule lets your user group set the keyboard color directly, so the Music effect "
                   "can change it many times a second without asusd writing its config file each time."),
                LOW, True, lambda: os.path.exists(hw.MUSIC_RULE), undo_root=hw.MUSIC_UNDO),
+        Change("gpu_clocks", tr("GPU clock offsets permission"),
+               tr("A small root program that can only set the NVIDIA GPU's clock offsets, within fixed limits, and "
+                  "a polkit rule that lets you (not other users) run it without a password. Undo puts the clocks "
+                  "back and removes both."),
+               MEDIUM, True, lambda: os.path.exists(hw.CLOCKS_HELPER), undo_root=hw.CLOCKS_UNDO),
         Change("audio_sleep", tr("Sound chips may sleep (NVIDIA GPU)"),
                tr("A modprobe file lets the sound driver sleep again, so the NVIDIA GPU's HDMI audio no longer "
                   "keeps the GPU on. Your own sound settings stay in their files. Undo removes it; then the GPU"

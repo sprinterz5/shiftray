@@ -5,6 +5,7 @@ Panel order, sizes, texts and colours follow app/Settings.Designer.cs and app/Se
 import json
 import os
 import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -34,6 +35,7 @@ from .window_keys import KeysMixin
 from .window_update import UpdateMixin
 from .window_idle import IdleMixin, idle_available
 from .window_games import GamesMixin
+from .window_clocks import ClocksMixin
 from .window_colors import ColorsMixin
 from .window_situations import SituationsMixin
 from .widgets import ECO, STANDARD, TURBO, CUSTOM, GRAY
@@ -161,7 +163,8 @@ class HoverTip(QtCore.QObject):
         return False
 
 
-class MainWindow(KeysMixin, UpdateMixin, IdleMixin, GamesMixin, SituationsMixin, ColorsMixin, QtWidgets.QWidget):
+class MainWindow(KeysMixin, UpdateMixin, IdleMixin, GamesMixin, SituationsMixin, ColorsMixin, ClocksMixin,
+                 QtWidgets.QWidget):
     def __init__(self, tray_available):
         super().__init__()
         self.cfg = load_config()
@@ -268,6 +271,7 @@ class MainWindow(KeysMixin, UpdateMixin, IdleMixin, GamesMixin, SituationsMixin,
         QtWidgets.QApplication.instance().aboutToQuit.connect(self.stop_idle)
         QtWidgets.QApplication.instance().aboutToQuit.connect(self.stop_music)
         QtWidgets.QApplication.instance().aboutToQuit.connect(self.stop_color_preview)
+        QtWidgets.QApplication.instance().aboutToQuit.connect(self.stop_clocks)
         if self.aura_effect() == "music" and hw.music_writable():
             QtCore.QTimer.singleShot(1500, self.start_music)
         self.apply_theme()
@@ -324,6 +328,7 @@ class MainWindow(KeysMixin, UpdateMixin, IdleMixin, GamesMixin, SituationsMixin,
         self.monitor_timer = QtCore.QTimer(self, interval=10000, timeout=self.check_monitors)
         if self.gpu_buttons:
             self.monitor_timer.start()
+        self.start_clocks()
         self.refresh_fast()
         self.refresh_gpu()  # the tray icon shows the GPU mode; the rest comes when the window opens
 
@@ -693,6 +698,8 @@ class MainWindow(KeysMixin, UpdateMixin, IdleMixin, GamesMixin, SituationsMixin,
         """Puts back what this laptop should have after sleep: the charger may have changed while
         asleep, and the firmware sometimes resets the mode, the lighting or the screen rate."""
         log.info("resumed from sleep")
+        if self.clocks_set != (0, 0):
+            self.clocks_set = None  # the driver may have dropped the offsets: set again
         ac = hw.ac_online()
         self.report_sleep(ac)
         self.last_ac = ac
@@ -860,6 +867,7 @@ class MainWindow(KeysMixin, UpdateMixin, IdleMixin, GamesMixin, SituationsMixin,
             self.last_profile = profile
         if not self.mode_busy:
             self.apply_boost(profile)
+            self.apply_clocks()
             mode = self.cfg.get("active_mode") or profile
             if mode and mode != getattr(self, "logged_mode", None):  # for Battery's draw per mode
                 self.logged_mode = mode
@@ -1879,6 +1887,7 @@ def main():
             conn.disconnectFromServer()
         conn.readyRead.connect(on_data)
     server.newConnection.connect(on_connection)
+    signal.signal(signal.SIGTERM, lambda *_: quit_app())  # a logout or shutdown quits like Quit
     window.add_tray()
     if "--minimized" not in sys.argv or not tray_ok:
         window.show()

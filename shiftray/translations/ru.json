@@ -562,5 +562,14 @@
  "Save": "Сохранить",
  "My colors": "Мои цвета",
  "The screen shows the changes at once. They stay only after Save.": "Изменения сразу видны на экране, но останутся только после сохранения.",
- "Delete the color profile \"{name}\"?": "Удалить цветовой профиль «{name}»?"
+ "Delete the color profile \"{name}\"?": "Удалить цветовой профиль «{name}»?",
+ "The laptop or Shiftray did not close normally while GPU clock offsets were on, so they are off now. If games crash, use smaller ones.": "Ноутбук или Shiftray завершились некорректно, пока был включён сдвиг частот видеокарты, поэтому сейчас он выключен. Если игры вылетают, поставьте значения поменьше.",
+ "Clock offsets": "Сдвиг частот",
+ "GPU clock offsets permission": "Доступ к сдвигу частот видеокарты",
+ "A small root program that can only set the NVIDIA GPU's clock offsets, within fixed limits, and a polkit rule that lets you (not other users) run it without a password. Undo puts the clocks back and removes both.": "Маленькая root-программа, которая умеет только сдвигать частоты видеокарты NVIDIA в заданных пределах, и правило polkit, которое разрешает запускать её без пароля вам (но не другим пользователям). Отмена вернёт частоты и удалит и то и другое.",
+ "Core Clock Offset": "Сдвиг частоты ядра",
+ "Memory Clock Offset": "Сдвиг частоты памяти",
+ "Apply Clock Offsets": "Применить сдвиг частот",
+ "Kept for each mode. Zero = the card's own clocks. Too much makes games crash or the laptop hang.": "Свой для каждого режима. Ноль — частоты самой карты. Слишком большие значения приводят к вылетам игр или зависанию ноутбука.",
+ "Higher clocks give a few more frames, and too high ones make games crash or the laptop hang. Go up in small steps and try a game after each. After a hang they stay off until you turn them on again, and a restart always clears them.\n\nThe NVIDIA driver takes them only from root, so a small program that can do nothing else is installed once (Extra → System changes can undo it). Allow it now? It asks for your password.": "Более высокие частоты дают немного больше кадров, а слишком высокие приводят к вылетам игр или зависанию ноутбука. Повышайте понемногу и каждый раз проверяйте в игре. После зависания сдвиг останется выключенным, пока вы не включите его снова, а перезагрузка всегда его сбрасывает.\n\nДрайвер NVIDIA принимает сдвиг только от root, поэтому один раз устанавливается маленькая программа, которая больше ничего не умеет (отменить можно в Extra → System changes). Разрешить сейчас? Будет запрошен пароль."
 }

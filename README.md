@@ -76,6 +76,7 @@
 - Silent, Balanced, Turbo and your own custom modes; each power source remembers its mode
 - Fan curves for CPU and GPU, calibrated to real RPM, with factory defaults
 - CPU power limits (SPL, sPPT, fPPT), NVIDIA Dynamic Boost and temperature target
+- NVIDIA core and memory clock offsets per mode, off by default; after a hang they stay off
 - CPU Boost and the CPU's power mode (EPP) per mode
 - Situations (experimental, [below](#situations)): On the go, Desk, Gaming, Quiet, each setting the
   mode, GPU, screen and keyboard light with one click, from the window or the tray menu
@@ -230,6 +231,7 @@ Undo (the root ones together, one password):
 |---|---|---|---|
 | udev rule: your user may read the ASUS hotkey device (not the keyboard) | Setup, for Fn keys | low | Undo |
 | Your group may switch CPU boost (`/etc/tmpfiles.d`) | Setup, for CPU Boost per mode | low | Undo |
+| A root program that sets only the NVIDIA clock offsets, and a polkit rule: you may run it without a password | Fans and Power → GPU → Apply Clock Offsets | medium | Undo |
 | KDE's power profile on plug / unplug set to "leave unchanged" | first start on KDE | low | Undo (old values restored) |
 | Terra repository (Fedora) | Setup, for asusctl and Cardwire | medium | shown: `dnf remove terra-release` |
 | power-profiles-daemon / TuneD masked, asusd manages the power mode alone | Setup | medium | Undo |

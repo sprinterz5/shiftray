@@ -562,5 +562,14 @@
  "Save": "Zapisz",
  "My colors": "Moje kolory",
  "The screen shows the changes at once. They stay only after Save.": "Ekran od razu pokazuje zmiany. Zostaną dopiero po zapisaniu.",
- "Delete the color profile \"{name}\"?": "Usunąć profil kolorów „{name}”?"
+ "Delete the color profile \"{name}\"?": "Usunąć profil kolorów „{name}”?",
+ "The laptop or Shiftray did not close normally while GPU clock offsets were on, so they are off now. If games crash, use smaller ones.": "Laptop lub Shiftray nie zamknął się normalnie przy włączonym przesunięciu taktowania GPU, więc jest ono teraz wyłączone. Jeśli gry się zawieszają, użyj mniejszych wartości.",
+ "Clock offsets": "Przesunięcie taktowania",
+ "GPU clock offsets permission": "Uprawnienie do przesuwania taktowania GPU",
+ "A small root program that can only set the NVIDIA GPU's clock offsets, within fixed limits, and a polkit rule that lets you (not other users) run it without a password. Undo puts the clocks back and removes both.": "Mały program roota, który potrafi tylko przesuwać taktowanie GPU NVIDIA w stałych granicach, oraz reguła polkit, która pozwala uruchamiać go bez hasła tobie (nie innym użytkownikom). Cofnięcie przywraca taktowanie i usuwa oba elementy.",
+ "Core Clock Offset": "Przesunięcie taktowania rdzenia",
+ "Memory Clock Offset": "Przesunięcie taktowania pamięci",
+ "Apply Clock Offsets": "Zastosuj przesunięcie taktowania",
+ "Kept for each mode. Zero = the card's own clocks. Too much makes games crash or the laptop hang.": "Osobne dla każdego trybu. Zero = własne taktowanie karty. Zbyt duże wartości powodują awarie gier lub zawieszenie laptopa.",
+ "Higher clocks give a few more frames, and too high ones make games crash or the laptop hang. Go up in small steps and try a game after each. After a hang they stay off until you turn them on again, and a restart always clears them.\n\nThe NVIDIA driver takes them only from root, so a small program that can do nothing else is installed once (Extra → System changes can undo it). Allow it now? It asks for your password.": "Wyższe taktowanie daje kilka klatek więcej, a zbyt wysokie powoduje awarie gier lub zawieszenie laptopa. Zwiększaj małymi krokami i za każdym razem sprawdź w grze. Po zawieszeniu pozostanie wyłączone, dopóki nie włączysz go ponownie, a restart zawsze je kasuje.\n\nSterownik NVIDIA przyjmuje je tylko od roota, więc raz instalowany jest mały program, który nie potrafi nic innego (można to cofnąć w Extra → System changes). Zezwolić teraz? Pojawi się pytanie o hasło."
 }
