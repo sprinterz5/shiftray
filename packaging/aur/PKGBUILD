@@ -15,7 +15,7 @@ provides=(asus-tso-helper)
 conflicts=(asus-tso-helper)
 replaces=(asus-tso-helper)  # the old name, up to 0.6.1
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('ef5651a895820a14e264b179f2a95f0a1ab85d1266e67aeb1e2e7aec51153c78')
+sha256sums=('c116aabe86245710fa6a3e455d23aeaeed8209d1589c7b848c5a470cb53cbeb8')
 
 package() {
     cd "$pkgname-$pkgver"
