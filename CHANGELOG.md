@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
-- **Screen colors** in the main window's Screen block (issue #3; KDE on Wayland), for the laptop's own screen: Default,
-  Accurate, Racing, Scenery, RTS/RPG, FPS, Cinema, Vivid and Eyecare. Accurate is ASUS's calibration
+## 0.15.0
+- **Screen colors** in the main window's Screen block (issue #3; KDE on Wayland),
+  for the laptop's own screen: Default, Accurate, Racing, Scenery, RTS/RPG, FPS, Cinema, Vivid,
+  Vivid+ and Eyecare. Accurate is ASUS's calibration
   for the model and panel, the file G-Helper uses, downloaded from ASUS only when it is chosen and
   checked against its MD5. The others use the same color curves as ASUS GameVisual (E-Reading is not
   included); Windows adds them to the panel's calibration, so a small difference remains.
