@@ -76,6 +76,9 @@
   </provides>
 
   <releases>
+    <release version="0.14.0" date="2026-12-24">
+      <description><p>The keyboard light can follow the music (off by default). Setup finds the sound setting that keeps the NVIDIA GPU awake in Eco, leaves power modes to asusd alone, and follows the current guides on Fedora, Arch, openSUSE and Ubuntu.</p></description>
+    </release>
     <release version="0.13.2" date="2026-11-07">
       <description><p>A monitor or TV on the NVIDIA GPU's HDMI port that has a picture but no sound (the laptop started in Eco) gets it back from a notification, with one password. Turn on for a dark monitor brings its sound back too.</p></description>
     </release>

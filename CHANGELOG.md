@@ -1,33 +1,6 @@
 # Changelog
 
-## Unreleased
-- Programs that only looked for a GPU (Telegram does) are no longer named as keeping the NVIDIA GPU
-  awake, nor offered to be closed: `/dev/nvidiactl` alone lets it sleep.
-- **Eco: finds the sound setting that keeps the NVIDIA GPU awake.** `snd_hda_intel power_save=0`, a common
-  tip against clicks in headphones, also keeps the GPU's HDMI audio on, and the GPU never reaches D3cold,
-  not even in Eco. Setup now says so and lets sound chips sleep again with a modprobe file of its own
-  (yours stay as they are); Undo in System changes.
-- **Ready for Cardwire 0.13 and the next asusctl** (checked against their code; neither is released yet).
-  Cardwire 0.13 describes a GPU differently, so the app would no longer have found the NVIDIA GPU
-  there: no apps keeping it awake, no power state in Eco. The next asusctl can turn the keyboard light
-  off while shutting down; changing the other light switches in Extra keeps that setting.
-- **Setup checked against asusctl's and Cardwire's current guides, for every distribution:**
-  - Arch: adds OpenGamingCollective's pacman repository (its key, `[ogc]`, one `pacman -Syu`) when
-    asusctl or Cardwire are not in the configured repositories; `pacman -S asusctl` failed before.
-  - openSUSE Tumbleweed: asusctl from Tuatara (was "not packaged"); `python3-dbus-python`; Cardwire
-    is not offered there (build from source), Setup no longer claims to install it.
-  - Ubuntu: asusctl comes from Homebrew (asusctl's guide); Setup says so and turns its units on, and
-    the app finds the Homebrew `asusctl`.
-  - Fedora: Terra with `terra-gpg-keys`; leaving the old COPR reinstalls asusctl from Terra.
-  - asusd is no longer `enable`d (a udev rule starts it), only restarted.
-  - BPF LSM: Setup says what it is and asks first (with a "Set up without it" choice); only offered
-    with a kernel built with BPF LSM that boots through GRUB. README: how to start once without it.
-- **Power modes: asusd only, as asusctl's guide says** (issue #2). Setup used to swap Fedora's
-  tuned-ppd for power-profiles-daemon, following the old asus-linux guide. asusctl now recommends no
-  external profile daemon next to asusd (they race over the platform profile and CPU EPP), so Setup
-  stops and masks power-profiles-daemon / tuned-ppd instead, on every distribution (masked, because
-  KDE's PowerDevil starts power-profiles-daemon again over D-Bus). KDE's power profile slider goes
-  away with it; the app's modes replace it. Undo in System changes starts them again.
+## 0.14.0
 - **Music keyboard effect**, turned on in Extra → Laptop Backlight (off by default): the keyboard
   flashes on the beat of what the laptop plays and takes its colors from the character of the music:
   deep songs warm, bright ones cool; calm parts glow softly, a chorus brighter; fast songs flash
@@ -39,16 +12,43 @@
   straight to asus-wmi, without asusd saving it many times a second; that needs a udev rule, asked
   for (one password) when Music is turned on, and System changes can undo it. The sound comes from
   the speakers' output, never the microphone.
-- **Keyboard effects asusd does not allow are no longer offered** (issue #1, TUF A16 FA608UM): a
-  model missing from asusd's `aura_support.ron` gets Static only, and asusd ignored Breathe, Rainbow
-  and Strobe without a word. Extra lists only the effects asusd reports and says why; Fn+F4 walks
-  through those; an effect chosen before falls back to Static.
+- **Eco: finds the sound setting that keeps the NVIDIA GPU awake.** `snd_hda_intel power_save=0`, a common
+  tip against clicks in headphones, also keeps the GPU's HDMI audio on, and the GPU never reaches D3cold,
+  not even in Eco. Setup now says so and lets sound chips sleep again with a modprobe file of its own
+  (yours stay as they are); Undo in System changes.
+- **Power modes: asusd only, as asusctl's guide says** (issue #2). Setup used to swap Fedora's
+  tuned-ppd for power-profiles-daemon, following the old asus-linux guide. asusctl now recommends no
+  external profile daemon next to asusd (they race over the platform profile and CPU EPP), so Setup
+  stops and masks power-profiles-daemon / tuned-ppd instead, on every distribution (masked, because
+  KDE's PowerDevil starts power-profiles-daemon again over D-Bus). KDE's power profile slider goes
+  away with it; the app's modes replace it. Undo in System changes starts them again.
+- **Setup checked against asusctl's and Cardwire's current guides, for every distribution:**
+  - Arch: adds OpenGamingCollective's pacman repository (its key, `[ogc]`, one `pacman -Syu`) when
+    asusctl or Cardwire are not in the configured repositories; `pacman -S asusctl` failed before.
+  - openSUSE Tumbleweed: asusctl from Tuatara (was "not packaged"); `python3-dbus-python`; Cardwire
+    is not offered there (build from source), Setup no longer claims to install it.
+  - Ubuntu: asusctl comes from Homebrew (asusctl's guide); Setup says so and turns its units on, and
+    the app finds the Homebrew `asusctl`.
+  - Fedora: Terra with `terra-gpg-keys`; leaving the old COPR reinstalls asusctl from Terra.
+  - asusd is no longer `enable`d (a udev rule starts it), only restarted.
+  - BPF LSM: Setup says what it is and asks first (with a "Set up without it" choice); only offered
+    with a kernel built with BPF LSM that boots through GRUB. README: how to start once without it.
 - **Ubuntu and Debian: GPU modes from Setup (experimental).** The kernel there has BPF LSM built in but off, so
   Cardwire could not run. Setup now adds bpf to the kernel's `lsm=` boot option (keeping the modules
   it already runs; a GRUB drop-in, or grubby) and installs the `.deb` of Cardwire's latest release
   from its GitHub page with apt; Cardwire starts after one restart. Both are in System changes:
   the boot option with Undo, the package with `sudo apt remove cardwire`. A custom `lsm=` of your
   own is left alone.
+- **Keyboard effects asusd does not allow are no longer offered** (issue #1, TUF A16 FA608UM): a
+  model missing from asusd's `aura_support.ron` gets Static only, and asusd ignored Breathe, Rainbow
+  and Strobe without a word. Extra lists only the effects asusd reports and says why; Fn+F4 walks
+  through those; an effect chosen before falls back to Static.
+- **Ready for Cardwire 0.13 and the next asusctl** (checked against their code; neither is released yet).
+  Cardwire 0.13 describes a GPU differently, so the app would no longer have found the NVIDIA GPU
+  there: no apps keeping it awake, no power state in Eco. The next asusctl can turn the keyboard light
+  off while shutting down; changing the other light switches in Extra keeps that setting.
+- Programs that only looked for a GPU (Telegram does) are no longer named as keeping the NVIDIA GPU
+  awake, nor offered to be closed: `/dev/nvidiactl` alone lets it sleep.
 
 ## 0.13.2
 - **HDMI sound on the NVIDIA GPU**: after Eco → Standard the NVIDIA sound card sometimes came up

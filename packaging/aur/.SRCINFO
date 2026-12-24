@@ -1,6 +1,6 @@
 pkgbase = shiftray
 	pkgdesc = asusctl and Cardwire in one small app: modes, GPU, fans and battery for ASUS laptops
-	pkgver = 0.13.2
+	pkgver = 0.14.0
 	pkgrel = 1
 	url = https://github.com/sprinterz5/shiftray
 	arch = any
@@ -19,7 +19,7 @@ pkgbase = shiftray
 	optdepends = cardwire: Eco / Standard GPU modes (AUR)
 	optdepends = swayidle: keyboard backlight timeout
 	optdepends = libkscreen: refresh rate on KDE Plasma
-	source = shiftray-0.13.2.tar.gz::https://github.com/sprinterz5/shiftray/archive/v0.13.2.tar.gz
+	source = shiftray-0.14.0.tar.gz::https://github.com/sprinterz5/shiftray/archive/v0.14.0.tar.gz
 	sha256sums = 6a7300a38f52b877deef7b6e9771bc5ed54887c88ed9d48ac574a95e8c114abc
 
 pkgname = shiftray

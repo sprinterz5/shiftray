@@ -1,5 +1,5 @@
 Name:           shiftray
-Version:        0.13.2
+Version:        0.14.0
 Release:        1%{?dist}
 Summary:        asusctl and Cardwire in one small app: modes, GPU, fans and battery for ASUS laptops
 
@@ -64,6 +64,10 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/*.metainfo.xml
 %{_udevrulesdir}/70-%{name}.rules
 
 %changelog
+* Thu Dec 24 2026 sprinterz5 <63397324+sprinterz5@users.noreply.github.com> - 0.14.0-1
+- Keyboard light that follows the music; Setup masks power-profiles-daemon and checks every distribution
+- Eco: finds the sound setting that keeps the NVIDIA GPU awake; ready for Cardwire 0.13
+
 * Sat Nov 07 2026 sprinterz5 <63397324+sprinterz5@users.noreply.github.com> - 0.13.2-1
 - Sound over HDMI on the NVIDIA GPU comes back from a notification
 
