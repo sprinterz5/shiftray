@@ -1347,10 +1347,15 @@ class MainWindow(KeysMixin, UpdateMixin, IdleMixin, GamesMixin, SituationsMixin,
                 self.gpu_target = None
                 self.cfg.pop("gpu_after_reboot", None)
                 save_config(self.cfg)
-                self.bg(hw.set_armoury, "gpu_mux_mode", 0 if mode == "AsusMuxDgpu" else 1,
+                name, value = (("dgpu_disable", 1) if hw.dgpu_off() else
+                               ("gpu_mux_mode", 0 if mode == "AsusMuxDgpu" else 1))
+                self.bg(hw.set_armoury, name, value,
                         then=lambda r: (self.report(r, tr("GPU mode")), self.refresh_slow()))
             else:
                 self.refresh_slow()
+            return
+        if hw.dgpu_off():
+            self.offer_dgpu_on()
             return
         if mode == "AsusMuxDgpu" or self.gpu_current == "AsusMuxDgpu":
             answer = QtWidgets.QMessageBox.question(
@@ -1371,6 +1376,18 @@ class MainWindow(KeysMixin, UpdateMixin, IdleMixin, GamesMixin, SituationsMixin,
                     self.refresh_slow()
                     return
             self.switch_gpu(mode, close=close)
+
+    def offer_dgpu_on(self):
+        """The dGPU is switched off in the firmware (Eco in Windows): on again takes a reboot."""
+        answer = QtWidgets.QMessageBox.question(
+            self, tr("GPU Mode"),
+            tr("The NVIDIA GPU is turned off in the laptop's firmware. Eco mode in Windows (G-Helper or "
+               "Armoury Crate) does that, and it stays off in Linux too.\n\n"
+               "Turn it on and reboot now? The laptop will start in Standard."))
+        if answer == QtWidgets.QMessageBox.Yes:
+            self.switch_gpu("Hybrid", reboot=True)
+        else:
+            self.refresh_slow()
 
     def close_gpu_apps(self):
         """Programs using the NVIDIA GPU before Eco -> pids to close, or None to cancel.
@@ -1499,6 +1516,9 @@ class MainWindow(KeysMixin, UpdateMixin, IdleMixin, GamesMixin, SituationsMixin,
     def on_optimized(self):
         self.cfg["gpu_auto"] = True
         save_config(self.cfg)
+        if hw.dgpu_off() and hw.ac_online():
+            self.offer_dgpu_on()
+            return
         self.apply_gpu_auto()
         self.refresh_slow()
 
@@ -1506,6 +1526,8 @@ class MainWindow(KeysMixin, UpdateMixin, IdleMixin, GamesMixin, SituationsMixin,
         plugged = hw.ac_online() and not (self.cfg.get("optimized_usbc") and hw.usb_c_charger())
         want = "Hybrid" if plugged else "Integrated"
         if self.gpu_current not in ("Integrated", "Hybrid") or self.gpu_current == want or self.gpu_busy:
+            return
+        if hw.dgpu_off():  # only a reboot turns it on: never by itself
             return
         if want == "Integrated" and hw.dgpu_monitors()[1]:  # Eco would turn that monitor off
             log.info("Optimized: staying in Standard, a monitor is on the dGPU's port")

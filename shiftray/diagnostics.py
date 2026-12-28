@@ -91,6 +91,7 @@ def report(cfg, version):
                                    _cmd("asusctl", "fan-curve", "--mod-profile", profile or "balanced")])
 
     out += _section("GPU", [f"mode: {hw.gpu_mode()}", f"pending: {hw.gpu_pending()}",
+                            f"off in the firmware: {hw.dgpu_off()}",
                             f"dGPU power: {hw.dgpu_power(blocked=hw.cardwire_mode() == 'Integrated')}",
                             _cmd("cardwire", "list") if shutil.which("cardwire") else "cardwire: not installed"])
     bat = hw.battery_status() or {}

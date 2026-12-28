@@ -59,6 +59,7 @@ from .gpu import (  # noqa: F401
     set_cardwire_mode,
     has_mux,
     mux_dgpu,
+    dgpu_off,
     gpu_mode,
     gpu_supported,
     has_dgpu,

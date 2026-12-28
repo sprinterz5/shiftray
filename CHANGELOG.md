@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+- After Eco in Windows (G-Helper, Armoury Crate) the firmware keeps the NVIDIA GPU off in Linux too. The app
+  showed Standard and failed with "Couldn't set mode to Integrated"; now it shows Eco, and choosing Standard
+  offers to turn the GPU on with a reboot.
+
 ## 0.16.0
 - **NVIDIA clock offsets** (Fans and Power → GPU): core ±250 MHz and memory ±500 MHz for each mode, off by
   default; driver 555 or newer. Turning them on asks for the password once and installs a root program that

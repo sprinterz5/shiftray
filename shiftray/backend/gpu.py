@@ -68,11 +68,19 @@ def mux_dgpu():
     return _read(os.path.join(ARMOURY, "gpu_mux_mode", "current_value")) == "0"
 
 
+def dgpu_off():
+    """The firmware switched the dGPU off (Eco of G-Helper or Armoury Crate in Windows, kept over
+    reboots): it is not on the PCI bus, Cardwire cannot see it, and only a reboot brings it back."""
+    return _read(os.path.join(ARMOURY, "dgpu_disable", "current_value")) == "1"
+
+
 def gpu_mode():
     """"Integrated" (Eco), "Hybrid" (Standard), "AsusMuxDgpu" (Ultimate), Cardwire's
     "Manual" / "Smart", or None when Cardwire is not running."""
     if has_mux() and mux_dgpu():
         return "AsusMuxDgpu"
+    if dgpu_off():
+        return "Integrated"  # whatever Cardwire says: there is no dGPU to use
     return cardwire_mode()
 
 
@@ -206,8 +214,8 @@ def gpu_pending():
     pending_reboot only shows writes made some other way."""
     if _read(os.path.join(ARMOURY, "pending_reboot")) == "1":
         return "Reboot required"
-    if has_mux():
-        queued = _bus_get("/xyz/ljones/asus_armoury/gpu_mux_mode", "xyz.ljones.AsusArmoury", "QueuedGpuValue")
+    for name, there in (("gpu_mux_mode", has_mux()), ("dgpu_disable", dgpu_off())):
+        queued = _bus_get(f"/xyz/ljones/asus_armoury/{name}", "xyz.ljones.AsusArmoury", "QueuedGpuValue") if there else None
         if isinstance(queued, int) and queued >= 0:
             return "Reboot required"
     return None
@@ -215,7 +223,14 @@ def gpu_pending():
 
 def set_gpu_mode(mode):
     """Eco / Standard at once through Cardwire. Ultimate and back: the MUX, after a reboot
-    (Cardwire is left in Standard for it; the caller sets the wanted mode after the reboot)."""
+    (Cardwire is left in Standard for it; the caller sets the wanted mode after the reboot).
+    A dGPU the firmware switched off comes back in Standard, after a reboot too."""
+    if dgpu_off():
+        if mode == "Integrated":
+            return True, ""
+        set_cardwire_mode("Hybrid")
+        ok, out = set_armoury("dgpu_disable", 0)
+        return ok, "Reboot required" if ok else out
     if mode == "AsusMuxDgpu":
         set_cardwire_mode("Hybrid")
         ok, out = set_armoury("gpu_mux_mode", 0)
