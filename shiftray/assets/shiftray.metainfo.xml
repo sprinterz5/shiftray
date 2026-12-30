@@ -76,6 +76,9 @@
   </provides>
 
   <releases>
+    <release version="0.16.1" date="2026-12-30">
+      <description><p>The open main window no longer keeps a CPU core busy. An NVIDIA GPU that Eco in Windows switched off is shown as Eco, and choosing Standard offers to turn it on with a reboot.</p></description>
+    </release>
     <release version="0.16.0" date="2026-12-25">
       <description><p>NVIDIA clock offsets for each mode (off by default), and terminal commands: --mode, --gpu, --limit and --status. Clicking through the modes quickly now always ends in the last one clicked.</p></description>
     </release>

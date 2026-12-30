@@ -64,6 +64,10 @@ appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/*.metainfo.xml
 %{_udevrulesdir}/70-%{name}.rules
 
 %changelog
+* Wed Dec 30 2026 sprinterz5 <63397324+sprinterz5@users.noreply.github.com> - 0.16.1-1
+- The open main window no longer keeps a CPU core busy
+- A dGPU switched off in the firmware (Eco in Windows) is shown as Eco and can be turned on
+
 * Fri Dec 25 2026 sprinterz5 <63397324+sprinterz5@users.noreply.github.com> - 0.16.0-1
 - NVIDIA clock offsets for each mode, off by default
 - Terminal commands: --mode, --gpu, --limit, --status
