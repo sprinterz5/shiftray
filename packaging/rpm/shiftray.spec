@@ -1,5 +1,5 @@
 Name:           shiftray
-Version:        0.16.0
+Version:        0.16.1
 Release:        1%{?dist}
 Summary:        asusctl and Cardwire in one small app: modes, GPU, fans and battery for ASUS laptops
 
