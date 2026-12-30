@@ -967,14 +967,21 @@ class MainWindow(KeysMixin, UpdateMixin, IdleMixin, GamesMixin, SituationsMixin,
     def fit_height(self):
         """The fixed height follows what the window shows, or the rows would be squeezed. In the tray
         Qt does not lay the window out and sizes read there are old: showEvent asks again."""
+        self.root_layout.invalidate()
+        self.set_height()
+
+    def set_height(self):
         lay = self.root_layout
-        lay.invalidate()
-        self.setFixedHeight(lay.totalHeightForWidth(self.width()) if lay.hasHeightForWidth() else lay.sizeHint().height())
+        height = lay.totalHeightForWidth(self.width()) if lay.hasHeightForWidth() else lay.sizeHint().height()
+        if not self.minimumHeight() == self.maximumHeight() == height:
+            self.setFixedHeight(height)
 
     def event(self, event):
         done = super().event(event)
         if event.type() == QtCore.QEvent.LayoutRequest and hasattr(self, "root_layout"):
-            self.fit_height()  # something in the window appeared, went away or changed its size
+            # something in the window appeared, went away or changed its size. Qt has just laid it out, so
+            # the sizes are new; invalidating here would post the next LayoutRequest, forever (issue #4)
+            self.set_height()
         return done
 
     def showEvent(self, event):

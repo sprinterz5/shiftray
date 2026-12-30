@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- The open main window no longer keeps a CPU core busy (since 0.15.2, #4).
 - After Eco in Windows (G-Helper, Armoury Crate) the firmware keeps the NVIDIA GPU off in Linux too. The app
   showed Standard and failed with "Couldn't set mode to Integrated"; now it shows Eco, and choosing Standard
   offers to turn the GPU on with a reboot.
